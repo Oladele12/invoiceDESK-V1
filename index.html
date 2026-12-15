@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invoice Desk by Chef’s Kiss</title>
+<meta name="description" content="Invoice Desk by Chef’s Kiss. Make professional invoices and receipts in naira, with VAT and the amount in words.">
+<meta name="theme-color" content="#1a1a1a">
+<style>@font-face{font-family:'Bricolage Grotesque';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/bricolage-grotesque-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Bricolage Grotesque';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/bricolage-grotesque-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-weight:400;font-style:italic;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Geist';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/geist-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Geist';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/geist-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Geist';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/geist-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Geist Mono';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/geist-mono-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Geist Mono';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/geist-mono-latin-500-normal.woff2) format('woff2')}</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Invoice Desk">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<style>
+/* Layout: form column on the left, live paper preview on the right; phones get a bottom Edit/Preview bar. Palette: warm cream, near-black, coral and mustard. */
+:root{
+  --bg:#f3f6fe; --panel:#ffffff; --paper:#ffffff; --ink:#1a1a1a; --muted:#5e6370;
+  --line:#d5dbea; --accent:#2f6bff; --accent-ink:#ffffff; --accent-text:#1b4fd6; --accent-soft:#e3ecff;
+  --field:#f3f6fe; --danger:#b42318;
+  --gold:#ffc247; --gold-ink:#1a1a1a; --band:#1a1a1a; --band-ink:#f3f6fe;
+  --f-display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+  --f-serif:'Instrument Serif',Georgia,serif;
+  --f-body:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a1a1a; --panel:#232326; --paper:#232326; --ink:#f3f6fe; --muted:#9aa0ad;
+    --line:#34353a; --accent:#5b8cff; --accent-ink:#0b1220; --accent-text:#8fb0ff; --accent-soft:#16233f;
+    --field:#1a1a1a; --danger:#f2877c; color-scheme:dark;
+    --gold:#ffc247; --gold-ink:#1a1a1a; --band:#0f0f10; --band-ink:#f3f6fe;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a1a1a; --panel:#232326; --paper:#232326; --ink:#f3f6fe; --muted:#9aa0ad;
+  --line:#34353a; --accent:#5b8cff; --accent-ink:#0b1220; --accent-text:#8fb0ff; --accent-soft:#16233f;
+  --field:#1a1a1a; --danger:#f2877c; color-scheme:dark;
+  --gold:#ffc247; --gold-ink:#1a1a1a; --band:#0f0f10; --band-ink:#f3f6fe;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45;
+  padding-block:20px 88px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{max-width:1240px;margin:0 auto 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;flex-direction:column;gap:4px;line-height:1}
+.brand .bn{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:-.045em}
+.brand .by,.by{display:inline-flex;align-items:center;gap:7px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
+.mk{width:11px;height:16px;flex:none;color:currentColor}
+.ck-thumb{fill:var(--accent)}.ck-body{fill:currentColor}
+.legal .by{vertical-align:middle;margin-right:4px}
+em.ac{font-family:var(--f-serif);font-style:italic;font-weight:400;color:var(--accent-text);letter-spacing:-.01em}
+.card,.step,.note,.checks{border-radius:20px 20px 4px 20px}
+
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:transparent;padding:8px 16px;cursor:pointer;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+.app{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media (min-width:920px){.app{grid-template-columns:minmax(340px,440px) minmax(0,1fr)}.tabbar{display:none!important}body{padding-bottom:32px}}
+@media (max-width:919px){
+  .app[data-view="edit"] .preview{display:none}
+  .app[data-view="preview"] .editor{display:none}
+}
+.app[data-mode="receipt"] [data-only="invoice"]{display:none!important}
+.app[data-mode="invoice"] [data-only="receipt"]{display:none!important}
+
+.editor{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.card h2{font-size:15px;margin-bottom:12px;letter-spacing:.01em}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f.full{grid-column:1/-1}
+.f label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.f input,.f textarea,.f select{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:9px 10px;width:100%;min-width:0}
+.f textarea{resize:vertical;min-height:64px}
+.f input:focus,.f textarea:focus,.f select:focus{border-color:var(--accent)}
+
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0;padding-top:0}
+.item .desc{grid-column:1/-1}
+.item input{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:9px 10px;width:100%;min-width:0}
+.item input.num{font-family:var(--f-mono);text-align:right}
+.item .line{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.item .line b{font-family:var(--f-mono);font-weight:500;color:var(--ink);font-size:13px}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer;font-weight:500}
+.ghost:hover{border-color:var(--accent);color:var(--accent-text)}
+.ghost.sm{padding:5px 9px;font-size:12px}
+.primary{background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:10px 16px;cursor:pointer;font-weight:600}
+.primary:hover{filter:brightness(1.08)}
+.danger{color:var(--danger)}
+.row-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.check{display:flex;align-items:center;gap:8px;margin-top:4px}
+.check input{width:auto;accent-color:var(--accent)}
+
+.sample{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:13px}
+.sample[hidden]{display:none!important}
+
+.saved-list{display:flex;flex-direction:column}
+.saved{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.saved:first-child{border-top:0}
+.saved .t{font-family:var(--f-mono);font-size:13px}
+.saved .s{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.saved .b{display:flex;gap:6px;grid-row:1/3;grid-column:2}
+.empty{color:var(--muted);font-size:13px;margin:0}
+
+.preview{min-width:0;display:flex;flex-direction:column;gap:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar .sp{flex:1}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:32px;max-width:780px;width:100%;position:relative;box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(60,25,10,.35)}
+@media (max-width:560px){.paper{padding:20px 16px}}
+.d-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:16px}
+.d-biz{min-width:0;flex:1 1 220px}
+.d-biz h3{font-size:24px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.d-biz p{margin:3px 0 0;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.d-kind{text-align:right;flex:0 0 auto}
+.d-kind .k{font-family:var(--f-display);font-weight:700;font-size:28px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)}
+.d-kind .n{font-family:var(--f-mono);font-size:13px}
+.d-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:18px 0}
+.d-meta .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;margin-bottom:3px}
+.d-meta .v{font-size:13.5px;overflow-wrap:anywhere}
+.d-meta .v small{display:block;color:var(--muted);font-size:12px}
+.tw{overflow-x:auto}
+table.items{width:100%;border-collapse:collapse;font-size:13px}
+table.items th{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;background:var(--band);color:var(--band-ink);text-align:left;font-weight:600;padding:9px 8px}
+table.items td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+table.items .r{text-align:right;white-space:nowrap;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+table.items th.r{font-family:var(--f-body)}
+.d-bottom{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;margin-top:16px}
+.d-note{flex:1 1 240px;min-width:0;font-size:12.5px;color:var(--muted)}
+.d-note b{display:block;color:var(--ink);font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 3px}
+.d-note div+div{margin-top:12px}
+.d-note .w{color:var(--ink);font-style:italic}
+.d-note .pre{white-space:pre-line;overflow-wrap:anywhere}
+.tot{flex:0 1 260px;min-width:220px;font-size:13px}
+.tot div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.tot div span:first-child{font-family:var(--f-body);color:var(--muted)}
+.tot .g{background:var(--gold);color:var(--gold-ink);border-radius:8px;margin-top:8px;padding:9px 12px;font-size:16px;font-weight:500}
+.tot .g span:first-child{color:var(--gold-ink);font-weight:600}
+.stamp{display:inline-block;margin-top:18px;border:2px solid var(--accent-text);color:var(--accent-text);border-radius:6px;padding:6px 14px;transform:rotate(-3deg);font-family:var(--f-display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px}
+.stamp small{display:block;font-family:var(--f-mono);font-weight:400;letter-spacing:.04em;font-size:11px;text-transform:none}
+.due{margin-top:18px;font-size:13px;color:var(--muted)}
+.due b{color:var(--ink)}
+.foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);text-align:center}
+
+.fallback{display:none}
+.fallback.on{display:block}
+.fallback textarea{width:100%;min-height:140px;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px;font-family:var(--f-mono);font-size:12px}
+
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;background:var(--panel);border-top:1px solid var(--line);
+  padding:8px max(16px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));z-index:5}
+.tabbar button{flex:1;border:1px solid var(--line);background:transparent;border-radius:6px;padding:11px;font-weight:600;cursor:pointer}
+.tabbar button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:6px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
+.toast.on{opacity:1}
+@media (min-width:920px){.toast{bottom:24px}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+
+/* Guide and disclaimer */
+.top-r{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hint{font-size:11.5px;color:var(--muted);margin:4px 0 0}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.tabs button{border:0;background:transparent;padding:8px 16px;cursor:pointer;font-weight:500;color:var(--muted)}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.legal{max-width:1240px;margin:24px auto 0;font-size:11.5px;line-height:1.6;color:var(--muted);text-align:center}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent-text);text-decoration:underline;cursor:pointer;font-weight:600;font-size:inherit}
+body.in-help .top,body.in-help .app,body.in-help .legal,body.in-help .tabbar{display:none!important}
+.help{max-width:860px;margin:0 auto}
+.help-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.help h1{font-size:clamp(26px,5.5vw,36px);font-weight:700;letter-spacing:-.02em}
+.help .lead{margin:8px 0 20px;color:var(--muted);max-width:62ch;font-size:15px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px}
+.step-n{width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--f-display);font-weight:700}
+.step h2{font-size:17px;margin:3px 0 6px}
+.step p{margin:0 0 10px;max-width:64ch;line-height:1.55}
+.step figure{margin:12px 0 0;min-width:0}
+.step img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:var(--field)}
+.step figcaption{font-size:11.5px;color:var(--muted);margin-top:6px}
+.narrow{max-width:440px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;max-width:560px}
+.checks{background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:18px;margin-top:14px}
+.checks h2{font-size:17px;margin-bottom:8px}
+.checks ul{margin:0;padding-left:20px;line-height:1.7}
+.notes{display:grid;gap:10px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.note h2{font-size:15px;margin-bottom:5px}
+.note p{margin:0;font-size:13.5px;line-height:1.55}
+.updated{font-size:12px;color:var(--muted);margin-top:14px}
+@media (max-width:560px){.step{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px}}
+
+/* Sections: debts, orders, stock */
+.mainnav{max-width:1240px;margin:0 auto 16px;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.mainnav button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:500;color:var(--muted);white-space:nowrap}
+.mainnav button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.badge{display:inline-block;min-width:18px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:600;line-height:18px;text-align:center}
+body[data-sec="debts"] .app,body[data-sec="orders"] .app,body[data-sec="stock"] .app,
+body[data-sec="debts"] .tabbar,body[data-sec="orders"] .tabbar,body[data-sec="stock"] .tabbar,
+body[data-sec="debts"] .seg,body[data-sec="orders"] .seg,body[data-sec="stock"] .seg{display:none!important}
+body.in-help .mainnav,body.in-help .sec{display:none!important}
+.sec{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.sec>h1{font-size:clamp(24px,5vw,32px);letter-spacing:-.03em}
+.sec .lead{margin:-6px 0 4px;color:var(--muted);max-width:64ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px 14px 3px 14px;padding:12px 14px}
+.tile .l{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font-family:var(--f-display);font-weight:700;font-size:24px;letter-spacing:-.03em;margin-top:2px;overflow-wrap:anywhere}
+.tile.hot .v{color:var(--accent-text)}
+.rowitem{padding:12px 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.rowitem:first-child{border-top:0}
+.rowitem .top2{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.rowitem .nm{font-weight:600}
+.rowitem .am{font-family:var(--f-mono);font-weight:500}
+.rowitem .meta{color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.rowitem .acts{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--field);border:1px solid var(--line);color:var(--muted)}
+.pill.bad{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pill.warn{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.pill.ok{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.panel2{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:8px}
+.panel2 textarea,.panel2 input,.panel2 select{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
+.panel2 textarea{min-height:110px;resize:vertical}
+a.ghost{color:inherit;display:inline-flex;align-items:center;text-decoration:none}
+a.ghost:hover{color:var(--accent-text)}
+.stepper{display:inline-flex;align-items:center;gap:6px}
+.stepper input{width:70px;text-align:center;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:6px}
+.stepper button{width:34px;height:34px;border:1px solid var(--line);background:transparent;border-radius:6px;cursor:pointer;font-size:18px;line-height:1}
+.contact{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px;margin:0 0 10px}
+.hrow input,.hrow select,.acct input{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:9px 10px;width:100%;min-width:0}
+.acct{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:13px}
+.acct p{margin:0 0 8px;color:var(--muted)}
+.acct .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.acct form{display:grid;gap:8px;margin-top:8px}
+.acct .msg{color:var(--accent-text);margin:6px 0 0;min-height:1em}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ck-mark" viewBox="0 0 274.1 398"><path class="ck-thumb" d="M243.5 0.1C240.8 0.3 238.0 0.8 235.4 1.4C232.7 2.1 230.1 3.0 227.6 4.0C225.1 5.1 222.6 6.3 220.2 7.5C217.7 8.8 215.4 10.2 213.1 11.7C210.8 13.2 208.5 14.8 206.3 16.4C204.1 18.0 201.9 19.7 199.8 21.4C197.7 23.2 195.3 24.8 193.6 26.8C192.0 28.9 189.7 31.4 190.0 33.6C190.3 35.7 193.5 37.8 195.3 39.8C197.2 41.8 199.1 43.8 201.0 45.8C202.8 47.8 204.7 49.9 206.5 51.9C208.3 54.0 210.1 56.0 211.9 58.1C213.6 60.2 215.4 62.3 217.1 64.5C218.8 66.6 220.5 68.7 222.2 70.9C223.9 73.1 225.5 75.3 227.1 77.5C228.8 79.7 230.4 81.9 232.0 84.2C233.5 86.4 235.0 90.4 236.7 90.9C238.3 91.4 240.4 89.0 241.9 87.2C243.5 85.4 244.6 82.4 246.0 80.1C247.4 77.7 248.8 75.4 250.2 73.0C251.7 70.7 253.2 68.4 254.6 66.1C256.1 63.8 257.6 61.5 259.0 59.1C260.5 56.8 261.9 54.5 263.3 52.1C264.7 49.8 266.1 47.4 267.4 45.0C268.6 42.6 269.9 40.1 270.9 37.6C271.9 35.0 272.9 32.4 273.5 29.7C274.0 27.1 274.3 24.2 274.0 21.6C273.7 18.9 272.9 16.1 271.6 13.8C270.3 11.4 268.4 9.3 266.3 7.5C264.3 5.7 261.9 4.2 259.5 3.0C257.1 1.8 254.4 1.0 251.7 0.5C249.0 -0.0 246.2 -0.0 243.5 0.1Z"/><path class="ck-body" d="M101.0 7.5C98.3 7.5 95.6 7.8 93.0 8.4C90.4 9.0 87.8 9.8 85.4 11.0C83.0 12.2 80.7 13.7 78.8 15.5C76.8 17.2 74.9 19.3 73.5 21.6C72.1 23.8 70.9 26.3 70.3 28.9C69.6 31.4 69.4 34.2 69.6 36.8C69.9 39.5 70.7 42.1 71.6 44.6C72.5 47.1 73.9 49.5 75.2 51.8C76.6 54.1 78.2 56.3 79.7 58.5C81.3 60.6 83.0 62.7 84.7 64.8C86.4 66.9 88.2 68.9 90.0 70.9C91.8 72.9 93.6 74.8 95.4 76.8C97.2 78.8 99.1 80.7 100.9 82.7C102.8 84.6 104.6 86.6 106.5 88.5C108.4 90.4 110.2 92.3 112.1 94.3C113.9 96.2 115.8 98.2 117.6 100.1C119.5 102.1 121.3 104.0 123.2 106.0C125.0 107.9 126.8 109.9 128.6 111.9C130.5 113.8 132.3 115.8 134.1 117.8C135.9 119.8 137.6 121.8 139.4 123.8C141.2 125.8 142.9 127.9 144.7 129.9C146.4 131.9 148.2 134.0 149.9 136.0C151.6 138.1 153.3 140.2 155.0 142.3C156.7 144.3 158.4 146.4 160.0 148.6C161.7 150.7 163.3 152.8 164.9 155.0C166.5 157.1 168.1 159.3 169.6 161.5C171.1 163.7 172.6 165.9 174.1 168.2C175.5 170.4 176.9 172.7 178.3 175.0C179.7 177.3 181.0 179.7 182.3 182.0C183.5 184.4 184.8 186.8 185.9 189.2C187.1 191.6 188.2 194.0 189.3 196.5C190.4 199.0 191.4 201.4 192.4 203.9C193.3 206.4 194.3 209.0 195.1 211.5C196.0 214.1 196.8 216.6 197.6 219.2C198.3 221.8 199.0 224.4 199.6 227.0C200.2 229.6 200.8 232.2 201.3 234.8C201.9 237.5 202.3 240.1 202.7 242.8C203.1 245.4 203.4 248.1 203.7 250.7C204.0 253.4 204.1 256.1 204.3 258.8C204.5 261.4 204.6 264.1 204.6 266.8C204.6 269.5 204.6 272.2 204.5 274.9C204.4 277.5 204.3 280.2 204.1 282.9C203.9 285.6 203.6 288.2 203.2 290.9C202.9 293.6 202.5 296.2 202.1 298.9C201.6 301.5 201.2 304.1 200.6 306.8C200.1 309.4 199.5 312.0 198.8 314.6C198.1 317.2 197.4 319.8 196.7 322.4C195.9 324.9 195.1 327.5 194.3 330.1C193.4 332.6 192.5 335.1 191.6 337.6C190.7 340.2 189.7 342.7 188.7 345.1C187.6 347.6 186.6 350.1 185.4 352.5C184.3 355.0 183.2 357.4 182.0 359.8C180.8 362.2 178.7 365.1 178.4 367.0C178.0 368.9 178.3 371.0 179.7 371.1C181.2 371.2 184.6 368.8 186.9 367.4C189.2 366.1 191.4 364.6 193.6 363.0C195.8 361.5 197.9 359.8 200.0 358.1C202.1 356.4 204.1 354.6 206.0 352.8C208.0 351.0 209.9 349.1 211.8 347.1C213.6 345.2 215.4 343.2 217.2 341.2C218.9 339.1 220.6 337.1 222.3 334.9C223.9 332.8 225.5 330.7 227.1 328.5C228.6 326.3 230.1 324.1 231.6 321.8C233.0 319.6 234.4 317.3 235.8 315.0C237.1 312.6 238.4 310.3 239.7 307.9C241.0 305.6 242.2 303.2 243.3 300.7C244.5 298.3 245.6 295.9 246.6 293.4C247.7 290.9 248.7 288.4 249.6 285.9C250.6 283.4 251.5 280.9 252.3 278.3C253.1 275.8 253.9 273.2 254.7 270.7C255.4 268.1 256.1 265.5 256.7 262.9C257.3 260.3 257.9 257.6 258.4 255.0C258.9 252.4 259.4 249.7 259.8 247.1C260.2 244.4 260.6 241.8 260.8 239.1C261.1 236.4 261.3 233.7 261.5 231.1C261.7 228.4 261.8 225.7 261.9 223.0C262.0 220.4 261.9 217.7 261.9 215.0C261.8 212.3 261.7 209.6 261.5 206.9C261.3 204.3 261.1 201.6 260.9 198.9C260.6 196.3 260.2 193.6 259.8 190.9C259.4 188.3 259.0 185.6 258.5 183.0C258.0 180.4 257.4 177.7 256.8 175.1C256.2 172.5 255.5 169.9 254.8 167.3C254.1 164.7 253.3 162.2 252.5 159.6C251.7 157.1 250.8 154.5 249.9 152.0C249.0 149.5 248.1 147.0 247.1 144.5C246.1 142.0 245.0 139.5 243.9 137.1C242.8 134.6 241.7 132.2 240.5 129.8C239.3 127.4 238.1 125.0 236.8 122.6C235.6 120.3 234.3 117.9 232.9 115.6C231.6 113.3 230.2 111.0 228.8 108.7C227.4 106.4 226.0 104.1 224.5 101.9C223.1 99.6 221.6 97.4 220.1 95.1C218.6 92.9 217.0 90.7 215.5 88.5C213.9 86.4 212.3 84.2 210.7 82.1C209.1 79.9 207.5 77.8 205.8 75.7C204.1 73.6 202.4 71.5 200.7 69.5C198.9 67.4 197.2 65.4 195.4 63.4C193.6 61.4 191.8 59.4 190.0 57.5C188.1 55.5 186.2 53.6 184.3 51.7C182.4 49.8 180.5 48.0 178.5 46.2C176.5 44.3 174.5 42.6 172.5 40.8C170.5 39.1 168.4 37.3 166.3 35.7C164.2 34.0 162.1 32.4 159.9 30.8C157.7 29.2 155.5 27.7 153.3 26.2C151.0 24.7 148.8 23.3 146.5 21.9C144.1 20.6 141.8 19.3 139.4 18.0C137.0 16.8 134.6 15.6 132.2 14.6C129.7 13.5 127.2 12.5 124.7 11.7C122.1 10.8 119.5 10.0 116.9 9.4C114.3 8.8 111.7 8.2 109.0 7.9C106.4 7.6 103.7 7.4 101.0 7.5Z M104.1 139.5C101.5 139.6 98.8 140.0 96.2 140.7C93.6 141.3 91.0 142.1 88.6 143.3C86.1 144.4 83.8 145.8 81.7 147.4C79.6 149.1 77.6 150.9 75.8 153.0C74.1 155.0 72.5 157.2 71.2 159.6C70.0 161.9 68.9 164.5 68.2 167.0C67.6 169.6 67.2 172.3 67.1 175.0C67.0 177.6 67.2 180.4 67.7 183.0C68.2 185.6 69.1 188.2 70.2 190.6C71.3 193.1 72.7 195.4 74.2 197.6C75.7 199.8 77.6 201.8 79.4 203.8C81.2 205.8 83.2 207.6 85.1 209.5C86.9 211.4 88.8 213.4 90.6 215.4C92.4 217.4 94.1 219.4 95.8 221.5C97.6 223.6 99.2 225.7 100.8 227.8C102.5 230.0 104.0 232.1 105.6 234.3C107.1 236.6 108.6 238.8 110.0 241.1C111.5 243.3 112.9 245.6 114.2 247.9C115.5 250.3 116.8 252.6 118.1 255.0C119.3 257.4 120.5 259.8 121.7 262.2C122.8 264.6 124.0 267.1 125.0 269.6C126.1 272.0 127.1 274.5 128.0 277.0C129.0 279.5 129.9 282.1 130.7 284.6C131.6 287.2 132.3 289.7 133.1 292.3C133.8 294.9 134.5 297.5 135.1 300.1C135.7 302.7 136.3 305.4 136.8 308.0C137.4 310.6 137.8 313.3 138.2 315.9C138.6 318.6 139.0 321.3 139.3 323.9C139.5 326.6 139.8 329.3 140.0 331.9C140.2 334.6 140.2 337.3 140.2 340.0C140.3 342.7 140.4 345.4 140.3 348.1C140.3 350.7 140.2 353.4 140.1 356.1C139.9 358.8 139.8 361.5 139.5 364.1C139.3 366.8 139.0 369.5 138.6 372.1C138.2 374.8 137.8 377.5 137.3 380.1C136.9 382.8 135.2 387.0 135.9 388.0C136.5 389.1 139.4 387.6 141.2 386.4C143.1 385.2 145.1 382.7 146.9 380.7C148.8 378.8 150.6 376.8 152.3 374.7C154.1 372.7 155.8 370.6 157.5 368.5C159.1 366.4 160.7 364.3 162.3 362.1C163.8 359.9 165.3 357.6 166.7 355.3C168.1 353.0 169.5 350.7 170.8 348.4C172.1 346.0 173.3 343.6 174.5 341.2C175.6 338.8 176.7 336.3 177.7 333.8C178.7 331.4 179.7 328.8 180.6 326.3C181.5 323.8 182.3 321.2 183.0 318.6C183.8 316.0 184.5 313.4 185.1 310.8C185.7 308.2 186.2 305.6 186.7 302.9C187.1 300.3 187.5 297.6 187.9 295.0C188.2 292.3 188.5 289.6 188.7 287.0C188.9 284.3 189.0 281.6 189.0 278.9C189.0 276.2 189.1 273.5 189.0 270.8C188.9 268.2 188.9 265.5 188.7 262.8C188.5 260.1 188.2 257.4 187.9 254.8C187.6 252.1 187.2 249.5 186.7 246.8C186.3 244.2 185.8 241.5 185.3 238.9C184.7 236.2 184.1 233.6 183.4 231.0C182.8 228.4 182.1 225.8 181.3 223.3C180.5 220.7 179.6 218.2 178.7 215.6C177.8 213.1 176.7 210.6 175.7 208.2C174.6 205.7 173.5 203.2 172.4 200.8C171.2 198.4 170.0 196.0 168.7 193.6C167.5 191.2 166.2 188.9 164.8 186.6C163.5 184.3 162.1 182.0 160.6 179.7C159.2 177.5 157.7 175.2 156.1 173.0C154.6 170.8 153.0 168.7 151.3 166.6C149.6 164.5 147.9 162.4 146.1 160.4C144.3 158.4 142.4 156.5 140.4 154.7C138.4 152.9 136.3 151.2 134.1 149.6C132.0 148.1 129.7 146.6 127.3 145.4C124.9 144.1 122.5 143.0 119.9 142.1C117.4 141.3 114.8 140.6 112.1 140.2C109.5 139.7 106.8 139.4 104.1 139.5Z M46.9 214.6C44.2 214.9 41.5 215.5 39.0 216.4C36.5 217.3 34.1 218.6 31.9 220.1C29.7 221.6 27.7 223.5 26.0 225.5C24.2 227.6 22.7 229.9 21.5 232.2C20.3 234.6 19.4 237.2 18.9 239.8C18.3 242.4 18.1 245.2 18.2 247.9C18.3 250.5 18.9 253.2 19.7 255.8C20.6 258.3 21.8 260.8 23.2 263.0C24.7 265.2 26.5 267.3 28.3 269.2C30.1 271.2 32.1 273.0 34.1 274.9C36.1 276.7 38.1 278.5 40.1 280.2C42.2 282.0 44.2 283.7 46.3 285.4C48.3 287.2 50.4 288.9 52.4 290.7C54.5 292.4 56.5 294.2 58.5 296.0C60.5 297.7 62.5 299.5 64.5 301.4C66.5 303.2 68.4 305.1 70.3 307.0C72.2 308.9 74.1 310.8 76.0 312.7C77.8 314.7 79.6 316.7 81.3 318.8C83.1 320.8 84.8 322.9 86.4 325.0C88.1 327.1 89.7 329.3 91.2 331.5C92.7 333.7 94.2 336.0 95.6 338.2C97.1 340.5 98.4 342.9 99.7 345.2C101.0 347.6 102.2 350.0 103.4 352.4C104.5 354.8 105.6 357.3 106.6 359.8C107.6 362.3 108.6 364.8 109.5 367.3C110.3 369.9 111.2 372.4 111.9 375.0C112.6 377.6 113.3 380.2 113.9 382.8C114.5 385.5 114.6 388.6 115.4 390.8C116.3 392.9 117.6 396.2 118.8 395.8C119.9 395.5 121.5 391.2 122.5 388.7C123.5 386.3 124.1 383.6 124.7 381.0C125.3 378.4 125.7 375.7 126.1 373.0C126.4 370.4 126.7 367.7 126.9 365.0C127.1 362.3 127.1 359.6 127.2 356.9C127.2 354.3 127.2 351.6 127.1 348.9C127.1 346.2 127.0 343.5 126.8 340.8C126.7 338.1 126.4 335.5 126.1 332.8C125.8 330.1 125.5 327.4 125.1 324.8C124.8 322.1 124.3 319.5 123.9 316.8C123.4 314.2 122.9 311.5 122.3 308.9C121.7 306.3 121.1 303.7 120.4 301.0C119.7 298.4 119.0 295.9 118.2 293.3C117.5 290.7 116.6 288.1 115.8 285.6C114.9 283.1 113.9 280.5 113.0 278.0C112.0 275.5 110.9 273.1 109.8 270.6C108.7 268.2 107.5 265.7 106.3 263.4C105.0 261.0 103.8 258.6 102.4 256.3C101.0 254.0 99.6 251.7 98.1 249.5C96.6 247.3 95.0 245.1 93.3 243.0C91.7 240.8 89.9 238.8 88.1 236.8C86.3 234.8 84.4 232.9 82.5 231.0C80.5 229.2 78.5 227.4 76.3 225.8C74.2 224.1 72.0 222.5 69.8 221.1C67.5 219.7 65.1 218.4 62.6 217.4C60.2 216.4 57.5 215.6 54.9 215.1C52.3 214.6 49.5 214.4 46.9 214.6Z M19.4 295.5C16.7 295.7 13.9 296.4 11.5 297.6C9.1 298.7 6.8 300.5 5.1 302.5C3.3 304.4 1.8 306.9 1.0 309.5C0.2 312.0 -0.0 314.8 0.1 317.5C0.1 320.2 0.7 322.9 1.5 325.5C2.3 328.1 3.5 330.6 4.7 333.0C5.9 335.4 7.4 337.7 8.9 339.9C10.4 342.2 12.1 344.3 13.9 346.4C15.6 348.5 17.4 350.5 19.3 352.4C21.2 354.4 23.2 356.2 25.2 358.1C27.2 359.9 29.3 361.7 31.4 363.3C33.5 365.0 35.7 366.7 37.9 368.2C40.1 369.8 42.4 371.3 44.7 372.8C47.0 374.2 49.3 375.6 51.7 377.0C54.1 378.3 56.5 379.6 58.9 380.8C61.3 382.0 63.8 383.2 66.2 384.3C68.7 385.3 71.3 386.4 73.8 387.3C76.3 388.3 78.9 389.2 81.5 390.0C84.1 390.8 86.7 391.6 89.3 392.2C92.0 392.8 95.5 394.6 97.3 393.7C99.1 392.8 99.9 389.4 100.3 386.9C100.7 384.4 100.2 381.5 99.8 378.8C99.4 376.1 98.7 373.5 97.9 370.9C97.1 368.3 96.1 365.7 95.1 363.2C94.0 360.7 92.8 358.3 91.6 355.9C90.4 353.5 89.0 351.1 87.6 348.8C86.2 346.5 84.7 344.2 83.2 341.9C81.6 339.7 80.0 337.5 78.3 335.4C76.7 333.2 75.0 331.1 73.2 329.1C71.4 327.0 69.6 325.0 67.7 323.0C65.8 321.1 63.9 319.2 61.9 317.3C59.9 315.5 57.9 313.7 55.8 311.9C53.7 310.2 51.5 308.6 49.3 307.0C47.1 305.5 44.8 304.0 42.5 302.6C40.1 301.3 37.7 300.0 35.2 299.0C32.7 297.9 30.1 297.0 27.4 296.5C24.8 295.9 22.0 295.4 19.4 295.5Z"/></symbol></svg>
+<div class="top">
+  <div class="brand"><span class="bn">Invoice Desk</span><span class="by"><svg class="mk" aria-hidden="true"><use href="#ck-mark"/></svg>by chef’s kiss</span></div>
+  <div class="top-r">
+    <button type="button" class="ghost" id="install-btn" hidden>Install app</button>
+    <button type="button" class="ghost" id="help-btn">Guide and notices</button>
+    <div class="seg" role="group" aria-label="Document type">
+      <button type="button" data-mode="invoice" aria-pressed="true">Invoice</button>
+      <button type="button" data-mode="receipt" aria-pressed="false">Receipt</button>
+    </div>
+  </div>
+</div>
+
+<nav class="mainnav" id="mainnav" aria-label="Sections">
+  <button type="button" data-sec="docs" aria-pressed="true">Documents</button>
+  <button type="button" data-sec="debts" aria-pressed="false">Debts<span class="badge" id="b-debts" hidden></span></button>
+  <button type="button" data-sec="orders" aria-pressed="false">Orders<span class="badge" id="b-orders" hidden></span></button>
+  <button type="button" data-sec="stock" aria-pressed="false">Stock<span class="badge" id="b-stock" hidden></span></button>
+</nav>
+
+<div class="app" id="app" data-mode="invoice" data-view="edit">
+  <div class="editor">
+    <section class="card">
+      <h2>Your business</h2>
+      <div class="grid2">
+        <div class="f full"><label for="b-name">Business name</label><input id="b-name" data-k="biz.name" autocomplete="organization"></div>
+        <div class="f full"><label for="b-addr">Address</label><input id="b-addr" data-k="biz.addr"></div>
+        <div class="f full"><label for="b-contact">Contact (phone or email, pick one)</label>
+          <div class="contact"><select id="b-ctype" data-k="biz.ctype" aria-label="Contact type"><option value="phone">Phone</option><option value="email">Email</option></select>
+          <input id="b-contact" data-k="biz.contact" inputmode="tel" autocomplete="off"></div></div>
+        <div class="f"><label for="b-tin">TIN (optional)</label><input id="b-tin" data-k="biz.tin"></div>
+        <div class="f full" data-only="invoice"><label for="b-bank">Bank details for payment</label><input id="b-bank" data-k="biz.bank" placeholder="Bank · account number · account name"><p class="hint">Check the account number twice. A wrong digit sends your customer's money to someone else.</p></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Details</h2>
+      <div class="grid2">
+        <div class="f"><label for="d-num">Number</label><input id="d-num" data-k="number"></div>
+        <div class="f"><label for="d-issue">Date</label><input id="d-issue" type="date" data-k="issue"></div>
+        <div class="f" data-only="invoice"><label for="d-due">Due date</label><input id="d-due" type="date" data-k="due"></div>
+        <div class="f" data-only="receipt"><label for="d-pay">Paid by</label>
+          <select id="d-pay" data-k="pay"><option>Bank transfer</option><option>Cash</option><option>POS</option><option>Cheque</option><option>Other</option></select></div>
+        <div class="f full"><label for="c-name">Customer</label><input id="c-name" data-k="client.name" autocomplete="off"></div>
+        <div class="f full"><label for="c-contact">Customer phone or email</label><input id="c-contact" data-k="client.contact" autocomplete="off"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Items</h2>
+      <div id="items"></div>
+      <div class="row-actions"><button type="button" class="ghost" id="add">Add item</button></div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="f"><label for="disc">Discount (₦)</label><input id="disc" type="number" min="0" step="any" inputmode="decimal" data-k="disc" data-n="1"></div>
+        <div class="f"><label>&nbsp;</label><div class="check"><input id="vat" type="checkbox" data-k="vat"><label for="vat" style="text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--ink);font-weight:400">Add VAT (7.5%)</label></div><p class="hint">Add VAT only if it applies to your business.</p></div>
+        <div class="f full"><label for="notes">Note on the document</label><textarea id="notes" data-k="notes" placeholder="Thank you for your business."></textarea></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>History <span id="histcount" class="hint" style="font-weight:400"></span></h2>
+      <div class="acct" id="acct" hidden></div>
+      <p class="hint" id="histnote" style="margin:-6px 0 8px"></p>
+      <div class="hrow"><input id="q" type="search" placeholder="Search number, customer, amount or date" aria-label="Search saved documents"><select id="qf" aria-label="Filter by type"><option value="all">All</option><option value="invoice">Invoices</option><option value="receipt">Receipts</option></select></div>
+      <div id="saved" class="saved-list"></div>
+    </section>
+  </div>
+
+  <div class="preview">
+    <div class="toolbar">
+      <button type="button" class="primary" id="save">Save</button>
+      <button type="button" class="ghost" id="copy">Copy as text</button>
+      <button type="button" class="ghost" id="topaid" data-only="invoice">Mark as paid</button>
+      <span class="sp"></span>
+      <button type="button" class="ghost" id="new">New</button>
+    </div>
+    <div class="fallback" id="fallback"><textarea id="fb-text" readonly aria-label="Document text"></textarea></div>
+    <div class="paper" id="paper" aria-live="polite"></div>
+  </div>
+</div>
+
+<main class="sec" id="sec-debts" hidden>
+  <h1>Who owes <em class="ac">you</em></h1>
+  <p class="lead">Unpaid invoices show up here on their own. You can also add money people owe you that never had an invoice. Send polite reminders on WhatsApp in one tap.</p>
+  <div class="tiles" id="dsum"></div>
+  <section class="card">
+    <h2>Add a debt</h2>
+    <div class="grid2">
+      <div class="f"><label for="dn">Who owes you</label><input id="dn" autocomplete="off"></div>
+      <div class="f"><label for="dc">Phone or email</label><input id="dc" autocomplete="off" inputmode="tel"></div>
+      <div class="f"><label for="da">Amount owed (₦)</label><input id="da" type="number" min="0" step="any" inputmode="decimal"></div>
+      <div class="f"><label for="dd">Date it is due</label><input id="dd" type="date"></div>
+      <div class="f full"><label for="dnote">What it is for (optional)</label><input id="dnote" autocomplete="off" placeholder="e.g. 2 bags of rice"></div>
+    </div>
+    <div class="row-actions"><button type="button" class="primary" id="d-add">Add debt</button></div>
+  </section>
+  <section class="card">
+    <h2>Debts <span id="dcount" class="hint" style="font-weight:400"></span></h2>
+    <div class="hrow"><input id="dq" type="search" placeholder="Search by name or invoice" aria-label="Search debts"><select id="df" aria-label="Filter debts"><option value="all">All</option><option value="late">Overdue</option><option value="soon">Due in 7 days</option><option value="later">Later</option></select></div>
+    <div id="dlist"></div>
+  </section>
+</main>
+
+<main class="sec" id="sec-orders" hidden>
+  <h1>Orders from <em class="ac">WhatsApp</em></h1>
+  <p class="lead">Write down each order the moment it comes in, move it along as you pack and deliver, and never forget to follow up.</p>
+  <section class="card"><h2>Follow up today <span id="ofcount" class="hint" style="font-weight:400"></span></h2><div id="ofollow"></div></section>
+  <section class="card">
+    <h2>Add an order</h2>
+    <div class="grid2">
+      <div class="f"><label for="on">Customer</label><input id="on" autocomplete="off"></div>
+      <div class="f"><label for="oc">Phone or email</label><input id="oc" autocomplete="off" inputmode="tel"></div>
+      <div class="f full"><label for="oi">What they ordered</label><textarea id="oi" placeholder="e.g. 2 Ankara wrappers, size 14"></textarea></div>
+      <div class="f"><label for="oa">Amount (₦)</label><input id="oa" type="number" min="0" step="any" inputmode="decimal"></div>
+      <div class="f"><label for="of2">Follow up on (optional)</label><input id="of2" type="date"></div>
+    </div>
+    <div class="row-actions"><button type="button" class="primary" id="o-add">Add order</button></div>
+  </section>
+  <section class="card">
+    <h2>Orders <span id="ocount" class="hint" style="font-weight:400"></span></h2>
+    <div class="hrow"><input id="oq" type="search" placeholder="Search by customer or item" aria-label="Search orders"><select id="of" aria-label="Filter orders"><option value="open">Open orders</option><option value="all">All</option><option value="new">New</option><option value="paid">Paid</option><option value="packed">Packed</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div>
+    <div id="olist"></div>
+  </section>
+</main>
+
+<main class="sec" id="sec-stock" hidden>
+  <h1>What is in <em class="ac">stock</em></h1>
+  <p class="lead">Keep a simple count of what you sell. Items running low are marked so you can restock before a customer asks.</p>
+  <div class="tiles" id="ssum"></div>
+  <section class="card">
+    <h2>Add an item</h2>
+    <div class="grid2">
+      <div class="f full"><label for="sn">Item</label><input id="sn" autocomplete="off"></div>
+      <div class="f"><label for="sq">How many you have</label><input id="sq" type="number" min="0" step="1" inputmode="numeric"></div>
+      <div class="f"><label for="sl">Warn me when it is at or below</label><input id="sl" type="number" min="0" step="1" inputmode="numeric" value="2"></div>
+      <div class="f"><label for="sp">Price (₦, optional)</label><input id="sp" type="number" min="0" step="any" inputmode="decimal"></div>
+    </div>
+    <div class="row-actions"><button type="button" class="primary" id="s-add">Add item</button></div>
+  </section>
+  <section class="card">
+    <h2>Items <span id="scount" class="hint" style="font-weight:400"></span></h2>
+    <div class="hrow"><input id="sq2" type="search" placeholder="Search items" aria-label="Search stock"><select id="sf" aria-label="Filter stock"><option value="all">All</option><option value="low">Low or out</option></select></div>
+    <div id="slist"></div>
+  </section>
+</main>
+
+<footer class="legal">
+  <div style="margin-bottom:8px"><span class="by"><svg class="mk" aria-hidden="true"><use href="#ck-mark"/></svg>Invoice Desk is made by Chef’s Kiss</span></div>
+  Invoice Desk helps you prepare invoices and receipts. It is not tax, legal or accounting advice, and your documents are saved on this device, and online too if you create an account.
+  <button type="button" class="linkbtn" id="legal-link">Read the full notice</button>
+</footer>
+
+<nav class="tabbar" aria-label="View">
+  <button type="button" data-view="edit" aria-pressed="true">Edit</button>
+  <button type="button" data-view="preview" aria-pressed="false">Preview</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<main class="help" id="help-view" hidden>
+  <div class="help-top">
+    <button type="button" class="ghost" id="help-back">Back to Invoice Desk</button>
+    <div class="tabs" id="help-tabs" role="group" aria-label="Help sections">
+      <button type="button" data-tab="guide" aria-pressed="true">How to use</button>
+      <button type="button" data-tab="disclaimer" aria-pressed="false">Disclaimer</button>
+    </div>
+  </div>
+
+  <section id="tab-guide">
+    <h1>How to use Invoice <em class="ac">Desk</em></h1>
+    <p class="lead">Make a professional invoice or receipt in about a minute. Follow the steps below, then read the short checklist before you send anything.</p>
+    <ol class="steps">
+      <li class="step"><div class="step-n">1</div><div>
+        <h2>Open the app</h2>
+        <p>The form is on the left and the finished document builds on the right as you type. The app always opens on a fresh, empty invoice. The pictures in this guide use made-up example details.</p>
+        <figure><img src="guide/01-home.png" alt="Invoice Desk home screen with the form on the left and a sample invoice on the right" loading="lazy"><figcaption>The home screen on a laptop.</figcaption></figure>
+      </div></li>
+      <li class="step"><div class="step-n">2</div><div>
+        <h2>Add your business details</h2>
+        <p>Type your business name, address, one contact (a phone number or an email, your choice) and bank details. Add your TIN if you have one. Your details are saved on this device when you press Save, and appear on every invoice and receipt after that.</p>
+        <figure><img class="narrow" src="guide/02-business.png" alt="The Your business card with name, address, contact, TIN and bank details" loading="lazy"><figcaption>Your business.</figcaption></figure>
+      </div></li>
+      <li class="step"><div class="step-n">3</div><div>
+        <h2>Add the details</h2>
+        <p>The document number counts up on its own. Set the date and the due date, then type your customer's name and their phone number or email. For a receipt, choose how they paid.</p>
+        <figure><img class="narrow" src="guide/03-details.png" alt="The Details card with number, date, due date and customer fields" loading="lazy"><figcaption>Number, dates and customer.</figcaption></figure>
+      </div></li>
+      <li class="step"><div class="step-n">4</div><div>
+        <h2>Add the items</h2>
+        <p>Type what you sold, the quantity and the unit price. Press <b>Add item</b> for more lines. Enter a discount in naira if you give one. Tick <b>Add VAT</b> only if it applies to your business. Add a note if you want one on the document.</p>
+        <figure><img class="narrow" src="guide/04-items.png" alt="The Items card with three lines, a discount and the VAT box ticked" loading="lazy"><figcaption>Items, discount and VAT.</figcaption></figure>
+      </div></li>
+      <li class="step"><div class="step-n">5</div><div>
+        <h2>Check the preview</h2>
+        <p>The document updates as you type. Check the customer, the items, the totals, the amount in words and the due date. The highlighted bar shows the total.</p>
+        <figure><img src="guide/05-invoice.png" alt="A finished invoice with a dark table header and a yellow total" loading="lazy"><figcaption>A finished invoice.</figcaption></figure>
+      </div></li>
+      <li class="step"><div class="step-n">6</div><div>
+        <h2>Save or copy it</h2>
+        <p><b>Save</b> keeps a copy on this device. <b>Copy as text</b> puts the document in plain text so you can paste it into WhatsApp or an email. <b>New</b> starts a blank document and keeps your business details.</p>
+        <figure><img class="narrow" src="guide/06-toolbar.png" alt="The toolbar with Save, Copy as text, Mark as paid and New buttons" loading="lazy"><figcaption>The buttons above the document.</figcaption></figure>
+      </div></li>
+      <li class="step"><div class="step-n">7</div><div>
+        <h2>Turn an invoice into a receipt</h2>
+        <p>When your customer has paid and you can see the money in your account, press <b>Mark as paid</b>. The invoice becomes a receipt dated today, with a Paid in full stamp. You can also choose <b>Receipt</b> at the top right to start a new one.</p>
+        <figure><img src="guide/07-receipt.png" alt="A receipt with a Paid in full stamp" loading="lazy"><figcaption>The same sale as a receipt.</figcaption></figure>
+      </div></li>
+      <li class="step"><div class="step-n">8</div><div>
+        <h2>Find your saved documents</h2>
+        <p>Saved documents are listed under <b>History</b> at the bottom of the form. Type in the search box to find one by number, customer, amount or date, or filter by invoices and receipts. Sign in to back up your history online and see it on any device. Press <b>Open</b> to edit one. Press <b>Delete</b> twice to remove it, once to confirm.</p>
+        <figure><img class="narrow" src="guide/08-saved.png" alt="The saved documents list with an invoice and a receipt" loading="lazy"><figcaption>The History list. It also has a search box.</figcaption></figure>
+      </div></li>
+      <li class="step"><div class="step-n">9</div><div>
+        <h2>Use it on your phone</h2>
+        <p>On a small screen the app shows one half at a time. Fill in the form on <b>Edit</b>, then tap <b>Preview</b> to see the document and use Save and Copy as text.</p>
+        <div class="two">
+          <figure><img src="guide/09-phone-edit.png" alt="Invoice Desk on a phone showing the Edit tab" loading="lazy"><figcaption>Edit tab.</figcaption></figure>
+          <figure><img src="guide/10-phone-preview.png" alt="Invoice Desk on a phone showing the Preview tab" loading="lazy"><figcaption>Preview tab.</figcaption></figure>
+        </div>
+      </div></li>
+      <li class="step"><div class="step-n">10</div><div>
+        <h2>Collect what people owe you</h2>
+        <p>Open <b>Debts</b>. Every invoice you saved and have not turned into a receipt shows up here with how many days are left or how late it is. You can also add a debt that never had an invoice. Press <b>Remind</b> to get a ready message (friendly, firm or final), then <b>Open WhatsApp</b> to send it yourself. Press <b>Mark as paid</b> when the money is in your account.</p>
+        <figure><img src="guide/11-debts.png" alt="The Debts screen showing totals and a list of people who owe money with a reminder message open" loading="lazy"><figcaption>Debts.</figcaption></figure>
+      </div></li>
+      <li class="step"><div class="step-n">11</div><div>
+        <h2>Keep track of WhatsApp orders</h2>
+        <p>Open <b>Orders</b>. Add each order when it comes in, then press the button on the order to move it from new to paid, packed and delivered. <b>Message</b> opens WhatsApp with a ready reply for that stage, and <b>Make invoice</b> starts an invoice from the order. Set a <b>follow up</b> date and the order appears under <b>Follow up today</b>.</p>
+        <figure><img src="guide/12-orders.png" alt="The Orders screen with a follow-up list and orders at different stages" loading="lazy"><figcaption>Orders.</figcaption></figure>
+      </div></li>
+      <li class="step"><div class="step-n">12</div><div>
+        <h2>Count your stock</h2>
+        <p>Open <b>Stock</b>. Add each item with how many you have and the number at which you want a warning. Use the plus and minus buttons as you sell and restock. Items that are low or out show first.</p>
+        <figure><img src="guide/13-stock.png" alt="The Stock screen with a list of items and their counts" loading="lazy"><figcaption>Stock.</figcaption></figure>
+      </div></li>
+    </ol>
+    <div class="checks">
+      <h2>Before you send anything</h2>
+      <ul>
+        <li>Customer name and contact are correct.</li>
+        <li>Items, quantities and prices add up to what you agreed.</li>
+        <li>Your bank account number is right.</li>
+        <li>The dates are right, and the due date suits your customer.</li>
+        <li>For a receipt, the money is already in your account.</li>
+      </ul>
+      <p style="margin:12px 0 0"><button type="button" class="linkbtn" id="to-disclaimer">Read the disclaimer</button></p>
+    </div>
+  </section>
+
+  <section id="tab-disclaimer" hidden>
+    <h1>Disclaimer and <em class="ac">notices</em></h1>
+    <p class="lead">Please read this before you use Invoice Desk for your business.</p>
+    <div class="notes">
+      <div class="note"><h2>What Invoice Desk is</h2><p>Invoice Desk is a tool for preparing invoices and receipts. It is not tax, legal, accounting or financial advice, and it does not replace a qualified professional.</p></div>
+      <div class="note"><h2>You are responsible for what you send</h2><p>Check customer names, items, prices, dates, totals and bank details before you send any document. Totals and the amount in words are worked out automatically, so they are wrong if the figures you enter are wrong.</p></div>
+      <div class="note"><h2>VAT and tax</h2><p>The VAT option adds a fixed 7.5% to the amount after discount. Whether you must charge VAT, at what rate, and whether you must show a TIN depends on your business and the rules at the time, which can change. Ask an accountant or the tax authority if you are not sure. Documents made here may not meet formal requirements, such as electronic invoicing rules, that apply to some businesses.</p></div>
+      <div class="note"><h2>Receipts and payments</h2><p>Invoice Desk does not receive, send or check payments. Mark as paid only changes the document. Confirm that the money is in your account before you issue a receipt, because transfer alerts and screenshots can be faked.</p></div>
+      <div class="note"><h2>Where your data is kept</h2><p>Without an account, your business details and saved documents are stored only in your browser on this device and are not sent anywhere. Clearing browser data, using a private window, or changing phone or browser can delete them. If you create an account, your sign-in email, business name and saved documents are also stored online in the app owner's database, so you can see your history on another device. The app owner can see account details (email, business name, sign-up and last-visit dates) and how many documents each account has. Your documents are protected so other users cannot read them, but the owner and the database provider can technically access stored data. Do not put anything in a document you would not want stored online. Your debts, orders and stock lists are never backed up online. Keep your own copies of important documents. The fonts are bundled with the app, so no third-party font service is contacted.</p></div>
+      <div class="note"><h2>Do not enter sensitive details</h2><p>Never type card numbers, PINs, passwords or one-time codes into any field.</p></div>
+      <div class="note"><h2>Your customers' information</h2><p>Customer names and contact details are personal data. You are responsible for handling them in line with the data protection laws that apply to you, such as the Nigeria Data Protection Act.</p></div>
+      <div class="note"><h2>Your content</h2><p>You are responsible for everything that appears on your documents, and for having the right to use it.</p></div>
+      <div class="note"><h2>No warranty</h2><p>Invoice Desk is provided as it is. There is no promise that it is free of errors, always available or suitable for a particular purpose. To the extent the law allows, its maker is not liable for losses from using it, including lost data, wrong amounts or unpaid invoices.</p></div>
+      <div class="note"><h2>Debts, reminders, orders and stock</h2><p>These lists are kept only in your browser on this device, even if you have an account, so back them up yourself. Invoice Desk does not send any message. It opens WhatsApp with a message already typed, and you decide whether to send it. Be polite when you ask for money. Do not threaten, shame or harass anyone, and follow the law. Amounts and stock counts are only as correct as what you type in.</p></div>
+      <div class="note"><h2>Who makes it</h2><p>Invoice Desk is made by Chef’s Kiss, a software and apps company.</p></div>
+      <div class="note"><h2>Changes</h2><p>The app and this notice may change from time to time.</p></div>
+    </div>
+    <p class="updated">Last updated 24 November 2026.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var store={
+    get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  };
+  var pad=function(n){return String(n).padStart(2,'0')};
+  var iso=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+  var today=new Date();
+  var addDays=function(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x};
+  var fmtDate=function(s){if(!s)return '—';var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+  var naira=function(n){return '₦'+(+n||0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})};
+  var PREFIX={invoice:'INV',receipt:'RCT'};
+
+  /* amount in words (naira and kobo) */
+  var ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+  var TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  function below1000(n){
+    var s='';
+    if(n>=100){s+=ONES[Math.floor(n/100)]+' hundred';n%=100;if(n)s+=' and '}
+    if(n>=20){s+=TENS[Math.floor(n/10)];if(n%10)s+='-'+ONES[n%10]}
+    else if(n>0||!s){s+=ONES[n]}
+    return s;
+  }
+  function numWords(n){
+    if(n===0)return 'zero';
+    var sc=['','thousand','million','billion','trillion'],parts=[],i=0;
+    while(n>0&&i<sc.length){var c=n%1000;if(c)parts.unshift(below1000(c)+(sc[i]?' '+sc[i]:''));n=Math.floor(n/1000);i++}
+    return parts.join(' ');
+  }
+  function amountWords(total){
+    var w=Math.floor(total+1e-9),k=Math.round((total-w)*100);
+    if(k===100){w+=1;k=0}
+    var s=numWords(w)+' naira';
+    if(k)s+=' and '+numWords(k)+' kobo';
+    s+=' only';
+    return s.charAt(0).toUpperCase()+s.slice(1);
+  }
+
+  /* numbering and state */
+  function nextNumber(mode){
+    var c=store.get('invoicedeskclassic.counter',{invoice:0,receipt:0});
+    return PREFIX[mode]+'-'+String((c[mode]||0)+1).padStart(4,'0');
+  }
+  function bump(mode,number){
+    var c=store.get('invoicedeskclassic.counter',{invoice:0,receipt:0});
+    var m=/-(\d+)$/.exec(number||'');
+    var n=m?parseInt(m[1],10):0;
+    if(n>(c[mode]||0)){c[mode]=n;store.set('invoicedeskclassic.counter',c)}
+  }
+  /* one contact only: phone or email. Old saved data had both, so keep the first one found. */
+  function fixBiz(b){
+    b=Object.assign({name:'',addr:'',ctype:'phone',contact:'',tin:'',bank:''},b||{});
+    if(!b.contact&&(b.phone||b.email)){b.contact=b.phone||b.email;b.ctype=b.phone?'phone':'email'}
+    delete b.phone;delete b.email;
+    if(b.ctype!=='email')b.ctype='phone';
+    return b;
+  }
+  function blank(mode,biz){
+    return {id:null,mode:mode,number:nextNumber(mode),issue:iso(today),due:iso(addDays(today,14)),pay:'Bank transfer',
+      client:{name:'',contact:''},items:[{d:'',q:1,p:0}],disc:0,vat:false,notes:'Thank you for your business.',biz:biz};
+  }
+  var savedBiz=store.get('invoicedeskclassic.biz',null);if(savedBiz)savedBiz=fixBiz(savedBiz);
+  var state=blank('invoice',savedBiz||fixBiz({}));
+  var isSample=false; /* the app always opens on a fresh, empty invoice */
+
+  function totals(){
+    var sub=0;
+    state.items.forEach(function(i){sub+=(+i.q||0)*(+i.p||0)});
+    var disc=Math.min(+state.disc||0,sub);
+    var taxable=sub-disc;
+    var vat=state.vat?Math.round(taxable*0.075*100)/100:0;
+    return {sub:sub,disc:disc,vat:vat,total:Math.round((taxable+vat)*100)/100};
+  }
+
+  /* form binding */
+  function getPath(o,p){return p.split('.').reduce(function(a,k){return a==null?a:a[k]},o)}
+  function setPath(o,p,v){var ks=p.split('.'),l=ks.pop();var t=ks.reduce(function(a,k){return a[k]},o);t[l]=v}
+  function syncForm(){
+    document.querySelectorAll('[data-k]').forEach(function(el){
+      var v=getPath(state,el.dataset.k);
+      if(el.type==='checkbox')el.checked=!!v;else el.value=v==null?'':v;
+    });
+    var ci=$('#b-contact');ci.inputMode=state.biz.ctype==='email'?'email':'tel';ci.placeholder=state.biz.ctype==='email'?'name@example.com':'0803 000 0000';
+    $('#app').dataset.mode=state.mode;
+    document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===state.mode))});
+  }
+  document.addEventListener('input',function(e){
+    var el=e.target;
+    if(el.dataset&&el.dataset.k){
+      var v=el.type==='checkbox'?el.checked:(el.dataset.n?(parseFloat(el.value)||0):el.value);
+      setPath(state,el.dataset.k,v);
+      if(el.dataset.k==='biz.ctype'){var ci=$('#b-contact');ci.inputMode=v==='email'?'email':'tel';ci.placeholder=v==='email'?'name@example.com':'0803 000 0000'}
+      renderPreview();
+    }else if(el.dataset&&el.dataset.i!==undefined){
+      var it=state.items[+el.dataset.i];
+      it[el.dataset.f]=el.dataset.f==='d'?el.value:(parseFloat(el.value)||0);
+      var ln=document.getElementById('ln-'+el.dataset.i);
+      if(ln)ln.textContent=naira((+it.q||0)*(+it.p||0));
+      renderPreview();
+    }
+  });
+
+  function renderItems(){
+    $('#items').innerHTML=state.items.map(function(it,i){
+      return '<div class="item">'+
+        '<input class="desc" data-i="'+i+'" data-f="d" value="'+esc(it.d)+'" placeholder="Item or service" aria-label="Item '+(i+1)+' description">'+
+        '<input class="num" type="number" min="0" step="any" inputmode="decimal" data-i="'+i+'" data-f="q" value="'+esc(it.q)+'" aria-label="Item '+(i+1)+' quantity" placeholder="Qty">'+
+        '<input class="num" type="number" min="0" step="any" inputmode="decimal" data-i="'+i+'" data-f="p" value="'+esc(it.p)+'" aria-label="Item '+(i+1)+' unit price in naira" placeholder="Unit price ₦">'+
+        '<button type="button" class="ghost sm danger" data-rm="'+i+'" aria-label="Remove item '+(i+1)+'">Remove</button>'+
+        '<div class="line"><span>Line total</span><b id="ln-'+i+'">'+naira((+it.q||0)*(+it.p||0))+'</b></div>'+
+      '</div>';
+    }).join('');
+  }
+  $('#add').addEventListener('click',function(){state.items.push({d:'',q:1,p:0});renderItems();renderPreview();
+    var inputs=document.querySelectorAll('#items .desc');if(inputs.length)inputs[inputs.length-1].focus()});
+  $('#items').addEventListener('click',function(e){
+    var b=e.target.closest('[data-rm]');if(!b)return;
+    state.items.splice(+b.dataset.rm,1);
+    if(!state.items.length)state.items.push({d:'',q:1,p:0});
+    renderItems();renderPreview();
+  });
+
+  /* preview */
+  function renderPreview(){
+    var s=state,t=totals(),rcpt=s.mode==='receipt',b=s.biz;
+    var rows=s.items.filter(function(i){return i.d||+i.p}).map(function(i){
+      return '<tr><td>'+esc(i.d)+'</td><td class="r">'+esc(+i.q||0)+'</td><td class="r">'+naira(i.p)+'</td><td class="r">'+naira((+i.q||0)*(+i.p||0))+'</td></tr>';
+    }).join('')||'<tr><td colspan="4" style="color:var(--muted)">Add an item to see it here.</td></tr>';
+    var contact=esc(b.contact||'');
+    var html=
+      '<div class="d-head">'+
+        '<div class="d-biz"><h3>'+(esc(b.name)||'Your business')+'</h3>'+
+          (b.addr?'<p>'+esc(b.addr)+'</p>':'')+(contact?'<p>'+contact+'</p>':'')+(b.tin?'<p>TIN '+esc(b.tin)+'</p>':'')+'</div>'+
+        '<div class="d-kind"><div class="k">'+(rcpt?'Receipt':'Invoice')+'</div><div class="n">'+esc(s.number)+'</div></div>'+
+      '</div>'+
+      '<div class="d-meta">'+
+        '<div><div class="l">'+(rcpt?'Received from':'Bill to')+'</div><div class="v">'+(esc(s.client.name)||'—')+(s.client.contact?'<small>'+esc(s.client.contact)+'</small>':'')+'</div></div>'+
+        '<div><div class="l">'+(rcpt?'Date paid':'Issued')+'</div><div class="v">'+fmtDate(s.issue)+'</div></div>'+
+        (rcpt?'<div><div class="l">Paid by</div><div class="v">'+esc(s.pay)+'</div></div>':'<div><div class="l">Due</div><div class="v">'+fmtDate(s.due)+'</div></div>')+
+      '</div>'+
+      '<div class="tw"><table class="items"><thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+      '<div class="d-bottom">'+
+        '<div class="d-note">'+
+          '<div><b>Amount in words</b><span class="w">'+amountWords(t.total)+'</span></div>'+
+          (!rcpt&&b.bank?'<div><b>Pay to</b><span class="pre">'+esc(b.bank)+'</span></div>':'')+
+          (s.notes?'<div><b>Note</b><span class="pre">'+esc(s.notes)+'</span></div>':'')+
+        '</div>'+
+        '<div class="tot">'+
+          '<div><span>Subtotal</span><span>'+naira(t.sub)+'</span></div>'+
+          (t.disc?'<div><span>Discount</span><span>−'+naira(t.disc)+'</span></div>':'')+
+          (s.vat?'<div><span>VAT 7.5%</span><span>'+naira(t.vat)+'</span></div>':'')+
+          '<div class="g"><span>'+(rcpt?'Total paid':'Total due')+'</span><span>'+naira(t.total)+'</span></div>'+
+        '</div>'+
+      '</div>'+
+      (rcpt?'<div class="stamp">Paid in full<small>'+fmtDate(s.issue)+'</small></div>':'<div class="due">Please pay by <b>'+fmtDate(s.due)+'</b>.</div>')+
+      '<div class="foot">'+(rcpt?'This receipt confirms payment received.':'Thank you. Please quote '+esc(s.number)+' when paying.')+'</div>';
+    $('#paper').innerHTML=html;
+  }
+
+  function plainText(){
+    var s=state,t=totals(),rcpt=s.mode==='receipt',b=s.biz,L=[];
+    L.push((b.name||'Your business').toUpperCase());
+    if(b.addr)L.push(b.addr);
+    if(b.contact)L.push(b.contact);
+    L.push('');
+    L.push((rcpt?'RECEIPT ':'INVOICE ')+s.number);
+    L.push((rcpt?'Received from: ':'Bill to: ')+(s.client.name||'—'));
+    L.push((rcpt?'Date paid: ':'Issued: ')+fmtDate(s.issue));
+    L.push(rcpt?'Paid by: '+s.pay:'Due: '+fmtDate(s.due));
+    L.push('');
+    s.items.filter(function(i){return i.d||+i.p}).forEach(function(i){
+      L.push('- '+(i.d||'Item')+' x'+(+i.q||0)+' @ '+naira(i.p)+' = '+naira((+i.q||0)*(+i.p||0)));
+    });
+    L.push('');
+    L.push('Subtotal: '+naira(t.sub));
+    if(t.disc)L.push('Discount: -'+naira(t.disc));
+    if(s.vat)L.push('VAT 7.5%: '+naira(t.vat));
+    L.push((rcpt?'TOTAL PAID: ':'TOTAL DUE: ')+naira(t.total));
+    L.push(amountWords(t.total));
+    if(!rcpt&&b.bank){L.push('');L.push('Pay to: '+b.bank)}
+    if(s.notes){L.push('');L.push(s.notes)}
+    return L.join('\n');
+  }
+
+  /* toast */
+  var tt;
+  function toast(msg){var el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('on')},3600)}
+
+  $('#copy').addEventListener('click',function(){
+    var text=plainText();
+    var fallback=function(){
+      var box=$('#fallback');box.classList.add('on');
+      var ta=$('#fb-text');ta.value=text;ta.focus();ta.select();
+      toast('Copying was blocked. The text is selected, so copy it manually.');
+    };
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){$('#fallback').classList.remove('on');toast('Copied. Paste it into WhatsApp or an email.')},fallback);
+      }else fallback();
+    }catch(e){fallback()}
+  });
+
+  /* history: saved on this device, and online when signed in */
+  function docs(){return store.get('invoicedeskclassic.docs',[])}
+  function docTotal(d){
+    var sub=0;d.items.forEach(function(i){sub+=(+i.q||0)*(+i.p||0)});
+    var t=sub-Math.min(+d.disc||0,sub);if(d.vat)t+=Math.round(t*0.075*100)/100;
+    return Math.round(t*100)/100;
+  }
+  function matches(d,q){
+    if(!q)return true;
+    var hay=[d.number,d.client&&d.client.name,d.client&&d.client.contact,d.issue,fmtDate(d.issue),String(docTotal(d)),naira(docTotal(d)),d.notes].join(' ').toLowerCase();
+    return q.toLowerCase().split(/\s+/).every(function(w){return hay.indexOf(w.replace(/[₦,]/g,''))>-1||hay.replace(/[₦,]/g,'').indexOf(w.replace(/[₦,]/g,''))>-1});
+  }
+  function renderSaved(){
+    var all=docs(),q=$('#q').value.trim(),f=$('#qf').value;
+    var list=all.slice().sort(function(a,b){return (b.updated||0)-(a.updated||0)}).filter(function(d){return (f==='all'||d.mode===f)&&matches(d,q)});
+    $('#histcount').textContent=all.length?'('+(list.length===all.length?all.length:list.length+' of '+all.length)+')':'';
+    if(!all.length){$('#saved').innerHTML='<p class="empty">Nothing saved yet. Press Save to keep a copy here.</p>';return}
+    if(!list.length){$('#saved').innerHTML='<p class="empty">No saved document matches your search.</p>';return}
+    $('#saved').innerHTML=list.map(function(d){
+      return '<div class="saved"><div class="t">'+esc(d.number)+' · '+naira(docTotal(d))+'</div>'+
+        '<div class="s">'+esc(d.client.name||'No customer')+' · '+fmtDate(d.issue)+' · '+(d.mode==='receipt'?'Receipt':'Invoice')+'</div>'+
+        '<div class="b"><button type="button" class="ghost sm" data-open="'+esc(d.id)+'">Open</button>'+
+        '<button type="button" class="ghost sm danger" data-del="'+esc(d.id)+'">Delete</button></div></div>';
+    }).join('');
+  }
+  $('#q').addEventListener('input',renderSaved);$('#qf').addEventListener('change',renderSaved);
+
+  /* online account (optional, needs config.js) */
+  var CFG=window.INVOICE_DESK_CLOUD||{},cloudOn=!!(CFG.url&&CFG.key),SK='invoicedeskclassic.session';
+  var sess=store.get(SK,null);
+  function api(path,o){
+    o=o||{};var h={apikey:CFG.key,'Content-Type':'application/json',Authorization:'Bearer '+((sess&&sess.access_token&&!o.anon)?sess.access_token:CFG.key)};
+    Object.assign(h,o.headers||{});
+    return fetch(CFG.url+path,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined}).then(function(r){
+      return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}
+        if(!r.ok){var e=new Error((j&&(j.msg||j.message||j.error_description||j.error))||('Request failed ('+r.status+')'));e.status=r.status;throw e}
+        return j})});
+  }
+  function setSess(j){sess={access_token:j.access_token,refresh_token:j.refresh_token,email:(j.user&&j.user.email)||(sess&&sess.email)||'',uid:(j.user&&j.user.id)||(sess&&sess.uid)||''};store.set(SK,sess);return sess}
+  function dropSess(){sess=null;try{localStorage.removeItem(SK)}catch(e){}}
+  function authed(fn){
+    return fn().catch(function(e){
+      if(e.status===401&&sess&&sess.refresh_token){
+        return api('/auth/v1/token?grant_type=refresh_token',{method:'POST',anon:true,body:{refresh_token:sess.refresh_token}}).then(setSess).then(fn).catch(function(x){dropSess();renderAcct();throw new Error('Your session ended. Please sign in again.')});
+      }
+      throw e;
+    });
+  }
+  function row(d){return {id:d.id,mode:d.mode,number:d.number,client_name:(d.client&&d.client.name)||'',total:docTotal(d),issue:d.issue||null,data:d,updated_at:new Date(d.updated||Date.now()).toISOString()}}
+  function cloudPush(list){
+    if(!cloudOn||!sess||!list.length)return Promise.resolve();
+    return authed(function(){return api('/rest/v1/documents?on_conflict=user_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:list.map(row)})});
+  }
+  function cloudDelete(id){
+    if(!cloudOn||!sess)return Promise.resolve();
+    return authed(function(){return api('/rest/v1/documents?id=eq.'+encodeURIComponent(id),{method:'DELETE'})});
+  }
+  function cloudSync(){
+    return authed(function(){return api('/rest/v1/documents?select=id,data,updated_at&order=updated_at.desc&limit=5000')}).then(function(rows){
+      var local=docs(),byId={};local.forEach(function(d){byId[d.id]=d});
+      var up=[];
+      (rows||[]).forEach(function(r){
+        var d=r.data;if(!d||!d.id)return;
+        d.updated=d.updated||Date.parse(r.updated_at)||0;
+        if(!byId[d.id]||(byId[d.id].updated||0)<d.updated)byId[d.id]=d;
+      });
+      var have={};(rows||[]).forEach(function(r){have[r.id]=1});
+      Object.keys(byId).forEach(function(k){if(!have[k])up.push(byId[k])});
+      var merged=Object.keys(byId).map(function(k){var d=byId[k];if(d.biz)d.biz=fixBiz(d.biz);return d});
+      store.set('invoicedeskclassic.docs',merged);
+      return cloudPush(up);
+    });
+  }
+  function touchProfile(){
+    return authed(function(){return api('/rest/v1/profiles?id=eq.'+sess.uid,{method:'PATCH',headers:{Prefer:'return=minimal'},body:{last_seen:new Date().toISOString()}})}).catch(function(){});
+  }
+  function renderAcct(msg){
+    var box=$('#acct'),note=$('#histnote');
+    if(!cloudOn){box.hidden=true;note.textContent='Kept only in this browser. Clearing browser data or changing phone deletes it, so keep your own copy of important documents.';return}
+    box.hidden=false;
+    if(sess){
+      note.textContent='Backed up online to your account. You can also see this history on another phone or computer after you sign in.';
+      box.innerHTML='<div class="row"><span>Signed in as <b>'+esc(sess.email)+'</b></span><button type="button" class="ghost sm" id="a-sync">Sync now</button><button type="button" class="ghost sm" id="a-out">Sign out</button></div><p class="msg" id="a-msg">'+esc(msg||'')+'</p>';
+    }else{
+      note.textContent='Kept only in this browser until you sign in. Clearing browser data or changing phone deletes it.';
+      box.innerHTML='<p>Create a free account to back up your history online and open it on any phone or computer.</p>'+
+        '<div class="row"><button type="button" class="ghost sm" id="a-show">Sign in or create account</button></div>'+
+        '<form id="a-form" hidden novalidate><input id="a-email" type="email" autocomplete="email" placeholder="Email" aria-label="Email"><input id="a-pass" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)" aria-label="Password"><input id="a-biz" placeholder="Business name (for a new account)" aria-label="Business name" autocomplete="organization">'+
+        '<div class="row"><button type="submit" class="primary" id="a-in">Sign in</button><button type="button" class="ghost" id="a-up">Create account</button></div></form><p class="msg" id="a-msg">'+esc(msg||'')+'</p>';
+    }
+  }
+  function amsg(t){var m=$('#a-msg');if(m)m.textContent=t}
+  function afterAuth(){
+    amsg('Syncing…');
+    return cloudSync().then(function(){touchProfile();renderAcct('Synced.');renderSaved()}).catch(function(e){renderAcct('Signed in, but sync failed: '+e.message)});
+  }
+  $('#acct').addEventListener('click',function(e){
+    var t=e.target.closest('button');if(!t)return;
+    if(t.id==='a-show'){$('#a-form').hidden=false;$('#a-email').focus()}
+    if(t.id==='a-out'){dropSess();renderAcct();toast('Signed out. Your history stays on this device.')}
+    if(t.id==='a-sync'){amsg('Syncing…');cloudSync().then(function(){renderAcct('Synced.');renderSaved()}).catch(function(x){amsg(x.message)})}
+    if(t.id==='a-up'){
+      var em=$('#a-email').value.trim(),pw=$('#a-pass').value;
+      if(!em||pw.length<6){amsg('Enter an email and a password of at least 6 characters.');return}
+      amsg('Creating account…');
+      api('/auth/v1/signup',{method:'POST',anon:true,body:{email:em,password:pw,data:{business_name:$('#a-biz').value.trim()}}}).then(function(j){
+        if(j&&j.access_token){setSess(j);afterAuth()}
+        else renderAcct('Account created. Check your email to confirm it, then sign in.');
+      }).catch(function(x){amsg(x.message)});
+    }
+  });
+  $('#acct').addEventListener('submit',function(e){
+    e.preventDefault();
+    var em=$('#a-email').value.trim(),pw=$('#a-pass').value;
+    if(!em||!pw){amsg('Enter your email and password.');return}
+    amsg('Signing in…');
+    api('/auth/v1/token?grant_type=password',{method:'POST',anon:true,body:{email:em,password:pw}}).then(function(j){setSess(j);return afterAuth()}).catch(function(x){amsg(x.message)});
+  });
+
+  $('#save').addEventListener('click',function(){
+    if(!state.id)state.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    state.updated=Date.now();
+    var list=docs(),copy=JSON.parse(JSON.stringify(state)),at=-1;
+    list.forEach(function(d,i){if(d.id===state.id)at=i});
+    if(at>=0)list[at]=copy;else list.push(copy);
+    store.set('invoicedeskclassic.docs',list);
+    store.set('invoicedeskclassic.biz',state.biz);
+    bump(state.mode,state.number);
+    isSample=false;
+    renderSaved();refreshBadges();toast('Saved '+state.number);
+    if(cloudOn&&sess)cloudPush([copy]).then(function(){toast('Saved '+state.number+' and backed up online')}).catch(function(x){toast('Saved on this device. Online backup failed: '+x.message)});
+  });
+  $('#saved').addEventListener('click',function(e){
+    var o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]');
+    if(o){
+      var f=docs().filter(function(x){return x.id===o.dataset.open})[0];
+      if(f){state=JSON.parse(JSON.stringify(f));state.biz=fixBiz(state.biz);isSample=false;syncForm();renderItems();renderPreview();toast('Opened '+state.number);setView('preview')}
+    }
+    if(d){
+      if(d.dataset.armed){
+        var did=d.dataset.del;
+        store.set('invoicedeskclassic.docs',docs().filter(function(x){return x.id!==did}));
+        if(state.id===did)state.id=null;
+        renderSaved();refreshBadges();toast('Deleted');
+        cloudDelete(did).catch(function(x){toast('Deleted here. Online copy not removed: '+x.message)});
+      }else{
+        d.dataset.armed='1';d.textContent='Confirm delete';
+        setTimeout(function(){if(d.isConnected){delete d.dataset.armed;d.textContent='Delete'}},3000);
+      }
+    }
+  });
+
+  /* mode, convert, new, clear */
+  function swapMode(mode){
+    if(state.mode===mode)return;
+    state.mode=mode;
+    if(state.id)state.number=state.number.replace(/^(INV|RCT)/,PREFIX[mode]);
+    else state.number=nextNumber(mode);
+    syncForm();renderPreview();
+  }
+  document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(b)swapMode(b.dataset.mode)});
+  $('#topaid').addEventListener('click',function(){
+    state.issue=iso(new Date());swapMode('receipt');toast('Receipt created. Send it only after the money is in your account.');
+  });
+  $('#new').addEventListener('click',function(){
+    var biz=state.biz;state=blank(state.mode,biz);
+    syncForm();renderItems();renderPreview();setView('edit');toast('New '+(state.mode==='receipt'?'receipt':'invoice')+' started');
+  });
+  /* phone view switch */
+  function setView(v){
+    $('#app').dataset.view=v;
+    document.querySelectorAll('.tabbar button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.view===v))});
+    window.scrollTo(0,0);
+  }
+  document.querySelector('.tabbar').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setView(b.dataset.view)});
+
+  /* guide and disclaimer */
+  var helpEl=$('#help-view');
+  function showHelp(tab){
+    tab=tab==='disclaimer'?'disclaimer':'guide';
+    document.body.classList.add('in-help');helpEl.hidden=false;
+    $('#tab-guide').hidden=tab!=='guide';$('#tab-disclaimer').hidden=tab!=='disclaimer';
+    document.querySelectorAll('#help-tabs button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.tab===tab))});
+    window.scrollTo(0,0);
+  }
+  function hideHelp(){document.body.classList.remove('in-help');helpEl.hidden=true;window.scrollTo(0,0)}
+  $('#help-btn').addEventListener('click',function(){showHelp('guide')});
+  $('#legal-link').addEventListener('click',function(){showHelp('disclaimer')});
+  $('#to-disclaimer').addEventListener('click',function(){showHelp('disclaimer')});
+  $('#help-back').addEventListener('click',hideHelp);
+  $('#help-tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)showHelp(b.dataset.tab)});
+  function fromHash(){var h=location.hash.replace('#','');if(h==='guide'||h==='disclaimer')showHelp(h)}
+  window.addEventListener('hashchange',fromHash);fromHash();
+
+  
+  /* ---- Debts, orders and stock: kept on this device ---- */
+  var KD='invoicedeskclassic.debts',KR='invoicedeskclassic.reminders',KO='invoicedeskclassic.orders',KS='invoicedeskclassic.stock';
+  var uid=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
+  var todayISO=function(){return iso(new Date())};
+  var dayDiff=function(a,b){var p=a.split('-').map(Number),q=b.split('-').map(Number);return Math.round((new Date(p[0],p[1]-1,p[2])-new Date(q[0],q[1]-1,q[2]))/864e5)};
+  function waNumber(c){
+    c=String(c||'');if(!c||c.indexOf('@')>-1)return '';
+    var d=c.replace(/[^\d+]/g,'');if(d[0]==='+')d=d.slice(1);else if(d[0]==='0')d='234'+d.slice(1);else if(d.length===10)d='234'+d;
+    return d.length>=11&&d.length<=15?d:'';
+  }
+  function waLink(c,t){var n=waNumber(c);return n?'https://wa.me/'+n+'?text='+encodeURIComponent(t):''}
+  function copyText(t,okMsg){
+    var fb=function(){toast('Copying was blocked. Select the text and copy it yourself.')};
+    try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast(okMsg||'Copied')},fb);else fb()}catch(e){fb()}
+  }
+  function armDelete(btn,fn){
+    if(btn.dataset.armed){fn();return}
+    var old=btn.textContent;btn.dataset.armed='1';btn.textContent='Confirm delete';
+    setTimeout(function(){if(btn.isConnected){delete btn.dataset.armed;btn.textContent=old}},3000);
+  }
+  var bizName=function(){return (state.biz&&state.biz.name)||'my business'};
+  var TITLES=/^(mr|mrs|ms|miss|mx|dr|prof|engr|chief|pastor|rev|alhaji|alhaja|hon|madam|mama|papa|sir|barr|barrister)\.?$/i;
+  var firstName=function(n){var w=String(n||'').trim().split(/\s+/).filter(Boolean),i=0;while(i<w.length-1&&TITLES.test(w[i]))i++;return w[i]||'there'};
+
+  /* section switching */
+  var SECS=['docs','debts','orders','stock'];
+  function setSection(name){
+    if(SECS.indexOf(name)<0)name='docs';
+    document.body.dataset.sec=name;
+    ['debts','orders','stock'].forEach(function(k){$('#sec-'+k).hidden=(k!==name)});
+    document.querySelectorAll('#mainnav button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.sec===name))});
+    if(name==='debts')renderDebts();if(name==='orders')renderOrders();if(name==='stock')renderStock();
+    window.scrollTo(0,0);
+  }
+  $('#mainnav').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setSection(b.dataset.sec)});
+
+  function refreshBadges(){
+    var set=function(id,n){var el=$(id);el.hidden=!n;el.textContent=n||''};
+    set('#b-debts',allDebts().filter(function(x){return x.due&&dayDiff(x.due,todayISO())<0}).length);
+    set('#b-orders',dueFollowups().length);
+    set('#b-stock',store.get(KS,[]).filter(function(i){return (+i.qty||0)<=(+i.low||0)}).length);
+  }
+
+  /* ---------- Debts ---------- */
+  function allDebts(){
+    var out=[];
+    docs().forEach(function(d){
+      if(d.mode==='invoice'){var t=docTotal(d);if(t>0)out.push({id:'inv:'+d.id,kind:'invoice',doc:d,name:(d.client&&d.client.name)||'No customer',contact:(d.client&&d.client.contact)||'',owed:t,total:t,due:d.due||d.issue,label:d.number})}
+    });
+    store.get(KD,[]).forEach(function(m){
+      var paid=(m.paid||[]).reduce(function(a,p){return a+(+p.a||0)},0),owed=Math.max(0,Math.round((m.amount-paid)*100)/100);
+      if(owed>0)out.push({id:'man:'+m.id,kind:'manual',m:m,name:m.name,contact:m.contact,owed:owed,total:m.amount,due:m.due,label:m.note||'Debt'});
+    });
+    return out;
+  }
+  function dueText(x){
+    if(!x.due)return {t:'No due date',c:''};
+    var n=dayDiff(x.due,todayISO());
+    if(n<0)return {t:'Overdue by '+(-n)+(n===-1?' day':' days'),c:'bad'};
+    if(n===0)return {t:'Due today',c:'warn'};
+    if(n<=7)return {t:'Due in '+n+(n===1?' day':' days'),c:'warn'};
+    return {t:'Due '+fmtDate(x.due),c:''};
+  }
+  function remindText(x,tone){
+    var amt=naira(x.owed),nm=firstName(x.name),biz=bizName();
+    var ref=x.kind==='invoice'?' for invoice '+x.label:(x.m&&x.m.note?' for '+x.m.note:'');
+    var due=x.due?fmtDate(x.due):'';
+    var bank=(x.kind==='invoice'&&x.doc.biz&&x.doc.biz.bank)||(state.biz&&state.biz.bank)||'';
+    var pay=bank?'\n\nPayment details: '+bank:'';
+    if(tone==='friendly')return 'Hello '+nm+', I hope you are well. This is a gentle reminder from '+biz+' about '+amt+ref+(due?', due '+due:'')+'. Please let me know when you can pay. Thank you!'+pay;
+    if(tone==='firm')return 'Hello '+nm+', this is '+biz+'. Your payment of '+amt+ref+' is overdue'+(due?' (it was due '+due+')':'')+'. Please pay today, or tell me the date you will pay.'+pay+'\n\nThank you.';
+    return 'Hello '+nm+', this is a final reminder from '+biz+'. '+amt+ref+' is still unpaid. Please pay within 3 days, or call me so we can agree a plan. Thank you.'+pay;
+  }
+  var remOpen=null,remTone='friendly',remText='',payOpen=null;
+  function defaultTone(x){var n=x.due?dayDiff(x.due,todayISO()):0;return n>=0?'friendly':(n>=-14?'firm':'final')}
+  function renderDebts(){
+    var list=allDebts(),rem=store.get(KR,{}),t=todayISO();
+    var tot=0,late=0,people={};
+    list.forEach(function(x){tot+=x.owed;if(x.due&&dayDiff(x.due,t)<0)late+=x.owed;people[(x.name||'').toLowerCase()]=1});
+    $('#dsum').innerHTML='<div class="tile"><div class="l">Total owed</div><div class="v">'+naira(tot)+'</div></div><div class="tile'+(late?' hot':'')+'"><div class="l">Overdue</div><div class="v">'+naira(late)+'</div></div><div class="tile"><div class="l">People who owe</div><div class="v">'+Object.keys(people).length+'</div></div>';
+    var q=$('#dq').value.trim().toLowerCase(),f=$('#df').value;
+    var shown=list.filter(function(x){
+      var n=x.due?dayDiff(x.due,t):0;
+      if(f==='late'&&!(x.due&&n<0))return false;
+      if(f==='soon'&&!(x.due&&n>=0&&n<=7))return false;
+      if(f==='later'&&!(x.due&&n>7))return false;
+      return !q||(x.name+' '+x.label+' '+x.contact).toLowerCase().indexOf(q)>-1;
+    }).sort(function(a,b){return (a.due||'9999').localeCompare(b.due||'9999')});
+    $('#dcount').textContent=list.length?'('+(shown.length===list.length?list.length:shown.length+' of '+list.length)+')':'';
+    if(!list.length){$('#dlist').innerHTML='<p class="empty">Nobody owes you anything right now. Save an invoice, or add a debt above.</p>';refreshBadges();return}
+    if(!shown.length){$('#dlist').innerHTML='<p class="empty">No debt matches.</p>';refreshBadges();return}
+    $('#dlist').innerHTML=shown.map(function(x){
+      var dt=dueText(x),r=rem[x.id]||[],last=r.length?r[r.length-1]:null;
+      var h='<div class="rowitem"><div class="top2"><span class="nm">'+esc(x.name)+'</span><span class="am">'+naira(x.owed)+'</span></div>'+
+        '<div class="meta"><span class="pill '+dt.c+'">'+esc(dt.t)+'</span> '+(x.kind==='invoice'?'Invoice '+esc(x.label):esc(x.label))+(x.kind==='manual'&&x.owed<x.total?' · paid so far '+naira(x.total-x.owed):'')+(x.contact?' · '+esc(x.contact):'')+'<br>'+(r.length?'Reminded '+r.length+(r.length===1?' time':' times')+', last '+fmtDate(last.d):'No reminder sent yet')+'</div>'+
+        '<div class="acts"><button type="button" class="primary" data-drem="'+esc(x.id)+'">Remind</button>'+
+        (x.kind==='invoice'?'<button type="button" class="ghost sm" data-dpaid="'+esc(x.id)+'">Mark as paid</button><button type="button" class="ghost sm" data-dopen="'+esc(x.id)+'">Open invoice</button>':'<button type="button" class="ghost sm" data-dpay="'+esc(x.id)+'">Record payment</button><button type="button" class="ghost sm danger" data-ddel="'+esc(x.id)+'">Delete</button>')+'</div>';
+      if(remOpen===x.id){
+        var link=waLink(x.contact,remText);
+        h+='<div class="panel2"><select data-dtone aria-label="Tone of the reminder"><option value="friendly"'+(remTone==='friendly'?' selected':'')+'>Friendly</option><option value="firm"'+(remTone==='firm'?' selected':'')+'>Firm</option><option value="final"'+(remTone==='final'?' selected':'')+'>Final reminder</option></select>'+
+          '<textarea id="remtext" aria-label="Reminder message">'+esc(remText)+'</textarea>'+
+          '<div class="acts">'+(link?'<button type="button" class="primary" data-dwa="'+esc(x.id)+'">Open WhatsApp</button>':'')+'<button type="button" class="ghost" data-dcopy="'+esc(x.id)+'">Copy message</button><button type="button" class="ghost" data-dclose>Close</button></div>'+
+          (link?'':'<p class="hint">Add a Nigerian phone number to this customer to send on WhatsApp, or copy the message and send it yourself.</p>')+'</div>';
+      }
+      if(payOpen===x.id){
+        h+='<div class="panel2"><label class="hint" for="payamt">Amount received (₦)</label><input id="payamt" type="number" min="0" step="any" inputmode="decimal" value="'+x.owed+'"><div class="acts"><button type="button" class="primary" data-dpaysave="'+esc(x.id)+'">Save payment</button><button type="button" class="ghost" data-dclose>Cancel</button></div></div>';
+      }
+      return h+'</div>';
+    }).join('');
+    refreshBadges();
+  }
+  function logReminder(id,tone){var r=store.get(KR,{});(r[id]=r[id]||[]).push({d:todayISO(),tone:tone});store.set(KR,r)}
+  $('#d-add').addEventListener('click',function(){
+    var name=$('#dn').value.trim(),amt=parseFloat($('#da').value)||0;
+    if(!name||amt<=0){toast('Enter who owes you and an amount.');return}
+    var list=store.get(KD,[]);
+    list.push({id:uid(),name:name,contact:$('#dc').value.trim(),amount:amt,due:$('#dd').value||'',note:$('#dnote').value.trim(),paid:[],created:todayISO()});
+    store.set(KD,list);['#dn','#dc','#da','#dd','#dnote'].forEach(function(k){$(k).value=''});
+    renderDebts();toast('Debt added');
+  });
+  $('#dq').addEventListener('input',renderDebts);$('#df').addEventListener('change',renderDebts);
+  $('#sec-debts').addEventListener('change',function(e){
+    if(e.target.matches('[data-dtone]')){var x=findDebt(remOpen);remTone=e.target.value;if(x){remText=remindText(x,remTone);renderDebts()}}
+  });
+  $('#sec-debts').addEventListener('input',function(e){if(e.target.id==='remtext')remText=e.target.value});
+  function findDebt(id){return allDebts().filter(function(x){return x.id===id})[0]}
+  $('#sec-debts').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var id=b.dataset.drem||b.dataset.dpaid||b.dataset.dopen||b.dataset.dpay||b.dataset.ddel||b.dataset.dwa||b.dataset.dcopy||b.dataset.dpaysave,x=id?findDebt(id):null;
+    if(b.dataset.drem&&x){remOpen=id;payOpen=null;remTone=defaultTone(x);remText=remindText(x,remTone);renderDebts()}
+    else if(b.dataset.dclose!==undefined){remOpen=null;payOpen=null;renderDebts()}
+    else if(b.dataset.dwa&&x){var l=waLink(x.contact,$('#remtext').value);if(l){logReminder(id,remTone);window.open(l,'_blank','noopener');remOpen=null;renderDebts();toast('Reminder logged')}}
+    else if(b.dataset.dcopy&&x){logReminder(id,remTone);copyText($('#remtext').value,'Copied. Paste it into WhatsApp or SMS.');renderDebts();}
+    else if(b.dataset.dpay&&x){payOpen=id;remOpen=null;renderDebts()}
+    else if(b.dataset.dpaysave&&x){
+      var amt=parseFloat($('#payamt').value)||0;if(amt<=0){toast('Enter the amount received.');return}
+      var list=store.get(KD,[]);list.forEach(function(m){if('man:'+m.id===id){(m.paid=m.paid||[]).push({d:todayISO(),a:Math.min(amt,x.owed)})}});
+      store.set(KD,list);payOpen=null;renderDebts();toast('Payment recorded');
+    }
+    else if(b.dataset.ddel&&x){armDelete(b,function(){store.set(KD,store.get(KD,[]).filter(function(m){return 'man:'+m.id!==id}));renderDebts();toast('Deleted')})}
+    else if((b.dataset.dpaid||b.dataset.dopen)&&x){
+      state=JSON.parse(JSON.stringify(x.doc));state.biz=fixBiz(state.biz);isSample=false;
+      if(b.dataset.dpaid)state.issue=todayISO();
+      syncForm();renderItems();
+      if(b.dataset.dpaid)swapMode('receipt');else renderPreview();
+      setSection('docs');setView('preview');
+      toast(b.dataset.dpaid?'Receipt ready. Press Save so it replaces the unpaid invoice. Send it only after the money is in your account.':'Opened '+state.number);
+    }
+  });
+
+  /* ---------- Orders ---------- */
+  var STATUS=['new','paid','packed','delivered'],SLABEL={new:'New',paid:'Paid',packed:'Packed',delivered:'Delivered',cancelled:'Cancelled'};
+  function orderText(o,kind){
+    var nm=firstName(o.name),biz=bizName(),amt=o.amount?naira(o.amount):'';
+    if(kind==='follow')return 'Hello '+nm+', this is '+biz+'. Just checking in about your order ('+o.items+'). Are you still interested? Let me know and I will keep it for you.';
+    if(o.status==='new')return 'Hello '+nm+', thank you for your order: '+o.items+'.'+(amt?' The total is '+amt+'.':'')+((state.biz&&state.biz.bank)?'\n\nPayment details: '+state.biz.bank:'')+'\n\nI will confirm as soon as I see your payment.';
+    if(o.status==='paid')return 'Hello '+nm+', I have received your payment'+(amt?' of '+amt:'')+'. Thank you! I am preparing your order now.';
+    if(o.status==='packed')return 'Hello '+nm+', your order ('+o.items+') is packed and ready. Please tell me where and when you want it delivered.';
+    if(o.status==='delivered')return 'Hello '+nm+', your order has been delivered. Thank you for buying from '+biz+'! Please tell me if anything is wrong.';
+    return 'Hello '+nm+', this is '+biz+' about your order ('+o.items+').';
+  }
+  function dueFollowups(){var t=todayISO();return store.get(KO,[]).filter(function(o){return o.follow&&o.status!=='delivered'&&o.status!=='cancelled'&&dayDiff(o.follow,t)<=0})}
+  function orderRow(o,follow){
+    var link=waLink(o.contact,orderText(o,follow?'follow':''));
+    var next=STATUS[STATUS.indexOf(o.status)+1];
+    var fu=o.follow?dayDiff(o.follow,todayISO()):null;
+    return '<div class="rowitem"><div class="top2"><span class="nm">'+esc(o.name)+'</span><span class="am">'+(o.amount?naira(o.amount):'')+'</span></div>'+
+      '<div class="meta"><span class="pill '+(o.status==='delivered'?'ok':(o.status==='cancelled'?'':'warn'))+'">'+SLABEL[o.status]+'</span> '+esc(o.items)+(o.contact?' · '+esc(o.contact):'')+(o.follow?'<br>Follow up '+(fu<0?'was due '+fmtDate(o.follow):(fu===0?'today':'on '+fmtDate(o.follow))):'')+'</div>'+
+      '<div class="acts">'+(follow?(link?'<a class="ghost sm" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(link)+'" data-ofwa="'+esc(o.id)+'">Message on WhatsApp</a>':'<button type="button" class="ghost sm" data-ofcopy="'+esc(o.id)+'">Copy message</button>')+'<button type="button" class="ghost sm" data-ofdone="'+esc(o.id)+'">Done</button>':
+      (next?'<button type="button" class="primary" data-onext="'+esc(o.id)+'">Mark '+SLABEL[next].toLowerCase()+'</button>':'')+
+      (link?'<a class="ghost sm" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(link)+'">Message</a>':'<button type="button" class="ghost sm" data-ocopy="'+esc(o.id)+'">Copy message</button>')+
+      (o.status!=='cancelled'&&o.status!=='delivered'?'<button type="button" class="ghost sm" data-oinv="'+esc(o.id)+'">Make invoice</button><button type="button" class="ghost sm" data-ocancel="'+esc(o.id)+'">Cancel order</button>':'')+
+      '<button type="button" class="ghost sm danger" data-odel="'+esc(o.id)+'">Delete</button><label class="hint" style="display:inline-flex;gap:6px;align-items:center">Follow up <input type="date" data-ofu="'+esc(o.id)+'" value="'+esc(o.follow||'')+'" style="background:var(--field);border:1px solid var(--line);border-radius:6px;padding:4px 6px"></label>')+
+      '</div></div>';
+  }
+  function renderOrders(){
+    var all=store.get(KO,[]),q=$('#oq').value.trim().toLowerCase(),f=$('#of').value;
+    var fl=dueFollowups();
+    $('#ofcount').textContent=fl.length?'('+fl.length+')':'';
+    $('#ofollow').innerHTML=fl.length?fl.map(function(o){return orderRow(o,true)}).join(''):'<p class="empty">Nothing to follow up today.</p>';
+    var shown=all.filter(function(o){
+      if(f==='open'&&(o.status==='delivered'||o.status==='cancelled'))return false;
+      if(f!=='open'&&f!=='all'&&o.status!==f)return false;
+      return !q||(o.name+' '+o.items+' '+o.contact).toLowerCase().indexOf(q)>-1;
+    }).sort(function(a,b){return (b.created||'').localeCompare(a.created||'')||(b.id>a.id?1:-1)});
+    $('#ocount').textContent=all.length?'('+(shown.length===all.length?all.length:shown.length+' of '+all.length)+')':'';
+    $('#olist').innerHTML=!all.length?'<p class="empty">No orders yet. Add the first one above.</p>':(shown.length?shown.map(function(o){return orderRow(o,false)}).join(''):'<p class="empty">No order matches.</p>');
+    refreshBadges();
+  }
+  $('#o-add').addEventListener('click',function(){
+    var name=$('#on').value.trim(),items=$('#oi').value.trim();
+    if(!name||!items){toast('Enter the customer and what they ordered.');return}
+    var list=store.get(KO,[]);
+    list.push({id:uid(),name:name,contact:$('#oc').value.trim(),items:items,amount:parseFloat($('#oa').value)||0,follow:$('#of2').value||'',status:'new',created:todayISO()});
+    store.set(KO,list);['#on','#oc','#oi','#oa','#of2'].forEach(function(k){$(k).value=''});
+    renderOrders();toast('Order added');
+  });
+  $('#oq').addEventListener('input',renderOrders);$('#of').addEventListener('change',renderOrders);
+  function mutOrder(id,fn){var list=store.get(KO,[]);list.forEach(function(o){if(o.id===id)fn(o)});store.set(KO,list);renderOrders()}
+  $('#sec-orders').addEventListener('change',function(e){if(e.target.dataset.ofu!==undefined)mutOrder(e.target.dataset.ofu,function(o){o.follow=e.target.value})});
+  $('#sec-orders').addEventListener('click',function(e){
+    var b=e.target.closest('button,a');if(!b)return;
+    var d=b.dataset,id=d.onext||d.ocopy||d.oinv||d.ocancel||d.odel||d.ofdone||d.ofcopy||d.ofwa;
+    var o=id?store.get(KO,[]).filter(function(x){return x.id===id})[0]:null;if(!o)return;
+    if(d.onext)mutOrder(id,function(x){x.status=STATUS[STATUS.indexOf(x.status)+1]||x.status;if(x.status==='delivered')x.follow=''});
+    else if(d.ocopy)copyText(orderText(o,''),'Copied. Paste it into WhatsApp or SMS.');
+    else if(d.ofcopy)copyText(orderText(o,'follow'),'Copied. Paste it into WhatsApp or SMS.');
+    else if(d.ofdone)mutOrder(id,function(x){x.follow=''});
+    else if(d.ocancel)mutOrder(id,function(x){x.status='cancelled';x.follow=''});
+    else if(d.odel)armDelete(b,function(){store.set(KO,store.get(KO,[]).filter(function(x){return x.id!==id}));renderOrders();toast('Deleted')});
+    else if(d.oinv){
+      state=blank('invoice',state.biz);state.client={name:o.name,contact:o.contact};state.items=[{d:o.items,q:1,p:o.amount||0}];isSample=false;
+      syncForm();renderItems();renderPreview();setSection('docs');setView('edit');toast('Invoice started from the order. Check it, then press Save.');
+    }
+  });
+
+  /* ---------- Stock ---------- */
+  function renderStock(){
+    var all=store.get(KS,[]),q=$('#sq2').value.trim().toLowerCase(),f=$('#sf').value;
+    var low=all.filter(function(i){return (+i.qty||0)<=(+i.low||0)}),units=0,val=0;
+    all.forEach(function(i){units+=+i.qty||0;val+=(+i.qty||0)*(+i.price||0)});
+    $('#ssum').innerHTML='<div class="tile"><div class="l">Items</div><div class="v">'+all.length+'</div></div><div class="tile'+(low.length?' hot':'')+'"><div class="l">Low or out</div><div class="v">'+low.length+'</div></div>'+(val?'<div class="tile"><div class="l">Stock value</div><div class="v">'+naira(val)+'</div></div>':'');
+    var shown=all.filter(function(i){
+      if(f==='low'&&!((+i.qty||0)<=(+i.low||0)))return false;
+      return !q||i.name.toLowerCase().indexOf(q)>-1;
+    }).sort(function(a,b){var la=(+a.qty||0)<=(+a.low||0),lb=(+b.qty||0)<=(+b.low||0);return la===lb?a.name.localeCompare(b.name):(la?-1:1)});
+    $('#scount').textContent=all.length?'('+(shown.length===all.length?all.length:shown.length+' of '+all.length)+')':'';
+    $('#slist').innerHTML=!all.length?'<p class="empty">No items yet. Add what you sell above.</p>':(shown.length?shown.map(function(i){
+      var n=+i.qty||0,isLow=n<=(+i.low||0);
+      return '<div class="rowitem"><div class="top2"><span class="nm">'+esc(i.name)+'</span><span class="am">'+(i.price?naira(i.price):'')+'</span></div>'+
+        '<div class="meta"><span class="pill '+(n<=0?'bad':(isLow?'warn':''))+'">'+(n<=0?'Out of stock':(isLow?'Running low':'In stock'))+'</span> warns at '+esc(i.low||0)+' or fewer</div>'+
+        '<div class="acts"><span class="stepper"><button type="button" data-sminus="'+esc(i.id)+'" aria-label="One less">−</button><input type="number" min="0" step="1" inputmode="numeric" value="'+n+'" data-sset="'+esc(i.id)+'" aria-label="Quantity of '+esc(i.name)+'"><button type="button" data-splus="'+esc(i.id)+'" aria-label="One more">+</button></span><button type="button" class="ghost sm danger" data-sdel="'+esc(i.id)+'">Delete</button></div></div>';
+    }).join(''):'<p class="empty">No item matches.</p>');
+    refreshBadges();
+  }
+  $('#s-add').addEventListener('click',function(){
+    var name=$('#sn').value.trim();if(!name){toast('Enter the item name.');return}
+    var list=store.get(KS,[]);
+    list.push({id:uid(),name:name,qty:Math.max(0,parseInt($('#sq').value,10)||0),low:Math.max(0,parseInt($('#sl').value,10)||0),price:parseFloat($('#sp').value)||0});
+    store.set(KS,list);['#sn','#sq','#sp'].forEach(function(k){$(k).value=''});$('#sl').value='2';
+    renderStock();toast('Item added');
+  });
+  $('#sq2').addEventListener('input',renderStock);$('#sf').addEventListener('change',renderStock);
+  function mutStock(id,fn){var list=store.get(KS,[]);list.forEach(function(i){if(i.id===id)fn(i)});store.set(KS,list);renderStock()}
+  $('#sec-stock').addEventListener('change',function(e){if(e.target.dataset.sset!==undefined)mutStock(e.target.dataset.sset,function(i){i.qty=Math.max(0,parseInt(e.target.value,10)||0)})});
+  $('#sec-stock').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+    if(d.sminus)mutStock(d.sminus,function(i){i.qty=Math.max(0,(+i.qty||0)-1)});
+    else if(d.splus)mutStock(d.splus,function(i){i.qty=(+i.qty||0)+1});
+    else if(d.sdel)armDelete(b,function(){store.set(KS,store.get(KS,[]).filter(function(i){return i.id!==d.sdel}));renderStock();toast('Deleted')});
+  });
+
+  document.body.dataset.sec='docs';
+  syncForm();renderItems();renderPreview();renderAcct();renderSaved();refreshBadges();
+if(cloudOn&&sess)cloudSync().then(renderSaved).catch(function(){});
+
+  /* install as an app (PWA) */
+  var deferred=null,standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(!standalone)$('#install-btn').hidden=false});
+  window.addEventListener('appinstalled',function(){$('#install-btn').hidden=true;deferred=null;toast('Installed. Open Invoice Desk from your home screen.')});
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+  if(isIOS&&!standalone)$('#install-btn').hidden=false;
+  $('#install-btn').addEventListener('click',function(){
+    if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;$('#install-btn').hidden=true})}
+    else toast('On iPhone: tap the Share button, then Add to Home Screen.');
+  });
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+  }
+})();
+</script>
+</body>
+</html>

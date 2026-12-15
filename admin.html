@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Invoice Desk admin</title>
+<style>
+:root{--bg:#efe3c6;--panel:#f7efd9;--ink:#1b1713;--muted:#6a5d4b;--line:#d9cba5;--accent:#c8472a}
+@media(prefers-color-scheme:dark){:root{--bg:#171410;--panel:#211d17;--ink:#f3ead5;--muted:#a79a84;--line:#3a3328;--accent:#ea7a5b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;padding:20px}
+.w{max-width:1000px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}.m{color:var(--muted);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin:14px 0}
+input{background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px;padding:9px 10px;font:inherit;width:100%}
+button{background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:9px 14px;font:inherit;cursor:pointer}button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+form{display:grid;gap:8px;max-width:340px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 12px}.stat{border:1px solid var(--line);border-radius:8px;padding:8px 14px}.stat b{display:block;font-size:22px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);white-space:nowrap}th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-top:0}td.n,th.n{text-align:right}
+.bar{display:flex;gap:8px;margin-bottom:10px}.err{color:var(--accent)}
+</style><script src="config.js"></script></head><body><div class="w">
+<h1>Invoice Desk admin</h1><p class="m">Your users. Counts only: you cannot read anyone's documents here.</p>
+<div class="card" id="login"><form id="f"><input id="e" type="email" placeholder="Admin email" autocomplete="email"><input id="p" type="password" placeholder="Password" autocomplete="current-password"><button>Sign in</button></form><p class="err" id="err"></p></div>
+<div class="card" id="main" hidden>
+<div class="stats" id="stats"></div>
+<div class="bar"><input id="q" type="search" placeholder="Search email or business name"><button class="g" id="csv">Download CSV</button><button class="g" id="out">Sign out</button></div>
+<div class="tw"><table><thead><tr><th>Business</th><th>Email</th><th>Joined</th><th>Last visit</th><th class="n">Invoices</th><th class="n">Receipts</th><th>Last saved</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</div><script>
+(function(){
+var C=window.INVOICE_DESK_CLOUD||{},$=function(s){return document.querySelector(s)},tok=null,all=[];
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var fd=function(s){return s?new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—'};
+function call(path,body,auth){return fetch(C.url+path,{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json',Authorization:'Bearer '+(auth||C.key)},body:JSON.stringify(body||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.msg||j.message||j.error_description||'Request failed');return j})})}
+if(!C.url||!C.key)$('#err').textContent='Online accounts are not set up yet. Fill in config.js first.';
+$('#f').addEventListener('submit',function(e){e.preventDefault();$('#err').textContent='';
+ call('/auth/v1/token?grant_type=password',{email:$('#e').value.trim(),password:$('#p').value}).then(function(j){tok=j.access_token;return call('/rest/v1/rpc/admin_user_list',{},tok)}).then(function(rows){all=rows;$('#login').hidden=true;$('#main').hidden=false;draw()}).catch(function(x){$('#err').textContent=/admin/i.test(x.message)?'This account is not an admin.':x.message})});
+function view(){var q=$('#q').value.trim().toLowerCase();return all.filter(function(u){return !q||((u.email||'')+' '+(u.business_name||'')).toLowerCase().indexOf(q)>-1})}
+function draw(){var v=view(),now=Date.now(),wk=all.filter(function(u){return now-Date.parse(u.last_seen)<7*864e5}).length,inv=0,rc=0;all.forEach(function(u){inv+=+u.invoices;rc+=+u.receipts});
+ $('#stats').innerHTML='<div class="stat"><b>'+all.length+'</b>users</div><div class="stat"><b>'+wk+'</b>active in 7 days</div><div class="stat"><b>'+inv+'</b>invoices</div><div class="stat"><b>'+rc+'</b>receipts</div>';
+ $('#rows').innerHTML=v.map(function(u){return '<tr><td>'+esc(u.business_name||'—')+'</td><td>'+esc(u.email)+'</td><td>'+fd(u.created_at)+'</td><td>'+fd(u.last_seen)+'</td><td class="n">'+u.invoices+'</td><td class="n">'+u.receipts+'</td><td>'+fd(u.last_saved)+'</td></tr>'}).join('')||'<tr><td colspan="7" class="m">No users yet.</td></tr>'}
+$('#q').addEventListener('input',draw);
+$('#out').addEventListener('click',function(){tok=null;all=[];$('#main').hidden=true;$('#login').hidden=false;$('#p').value=''});
+$('#csv').addEventListener('click',function(){var h=['business_name','email','joined','last_visit','invoices','receipts','last_saved'];
+ var q=function(x){x=String(x==null?'':x);if(/^[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};
+ var t=[h.join(',')].concat(view().map(function(u){return [u.business_name,u.email,u.created_at,u.last_seen,u.invoices,u.receipts,u.last_saved].map(q).join(',')})).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='invoice-desk-users.csv';a.click()});
+})();
+</script></body></html>
