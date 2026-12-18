@@ -1,5 +1,5 @@
 /* Invoice Desk service worker: makes the app open offline. Bump VERSION when you upload a new build. */
-var VERSION='invoice-desk-v5';
+var VERSION='invoice-desk-v8';
 var CORE=['./','index.html','config.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','fonts/bricolage-grotesque-latin-500-normal.woff2','fonts/bricolage-grotesque-latin-700-normal.woff2','fonts/instrument-serif-latin-400-italic.woff2','fonts/geist-latin-400-normal.woff2','fonts/geist-latin-500-normal.woff2','fonts/geist-latin-600-normal.woff2','fonts/geist-mono-latin-400-normal.woff2','fonts/geist-mono-latin-500-normal.woff2'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(CORE)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==VERSION}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
